@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produto — Uord Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Commissioner:wght@400;600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo">
+        <svg viewBox="0 0 36 28" fill="none" aria-hidden="true">
+          <path d="M3 23L5.5 7.5L13 14.5L18 4L23 14.5L30.5 7.5L33 23H3Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" fill="currentColor" fill-opacity="0.18"></path>
+          <path d="M5 26H31" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+        </svg>
+        <span>UORD</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navegação principal">
+        <a href="/fut" class="nav-link">Fut</a>
+        <a href="/store" class="nav-link active">Store</a>
+        <a href="/ranking" class="nav-link">Ranking</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" data-auth-btn class="btn-secondary hide-mobile">Entrar</button>
+        <button id="btn-carrinho" type="button" aria-label="Abrir carrinho" class="btn-icon">
+          <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+          <span id="cart-count" class="badge-numeric">0</span>
+        </button>
+        <button id="btn-menu-mobile" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-nav" class="btn-icon show-mobile-only">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" hidden class="mobile-nav show-mobile-only">
+      <nav class="mobile-nav-links" aria-label="Navegação mobile">
+        <a href="/fut" class="nav-link">Fut</a>
+        <a href="/store" class="nav-link active">Store</a>
+        <a href="/ranking" class="nav-link">Ranking</a>
+        <button type="button" data-auth-btn class="btn-secondary btn-full">Entrar</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div style="margin-bottom: 24px;">
+          <a href="/store" class="nav-link">← Voltar para a Uord Store</a>
+        </div>
+
+        <div id="produto-container" class="product-detail-grid">
+          <div class="detail-img-box">
+            <img id="prod-img" src="/img/produto2.jpg" alt="Imagem do produto">
+          </div>
+
+          <div class="card" style="display: flex; flex-direction: column; gap: 18px;">
+            <div>
+              <span id="prod-cat" class="badge-status">Carregando...</span>
+              <h1 id="prod-nome" class="font-display display-lg" style="margin-top: 12px;">Carregando produto...</h1>
+              <div class="price-row" style="margin-top: 10px;">
+                <span id="prod-preco" class="price-current" style="font-size: 28px;">R$ 0,00</span>
+                <span id="prod-preco-antigo" class="price-old" hidden></span>
+              </div>
+            </div>
+
+            <p id="prod-desc" class="body-lg"></p>
+
+            <div id="sizes-wrapper" hidden style="display: flex; flex-direction: column; gap: 8px;">
+              <span class="label-lg">Tamanho</span>
+              <div id="sizes-group" class="sizes-grid"></div>
+            </div>
+
+            <button id="btn-add-cart" type="button" class="btn-primary btn-full">
+              <span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span>
+              <span>Adicionar ao carrinho</span>
+            </button>
+
+            <p id="cart-feedback" class="feedback-msg" hidden></p>
+            <p class="body-md">Entrega sem frete • Pagamento via Pix</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="font-display headline-md">UORD FUT &amp; STORE</strong>
+        <p class="body-md">Futsal todo sábado das 08h às 11h • Loja oficial com entrega sem frete.</p>
+      </div>
+      <div style="display: flex; gap: 16px;">
+        <a href="/fut" class="nav-link">Fut</a>
+        <a href="/store" class="nav-link">Store</a>
+        <a href="/ranking" class="nav-link">Ranking</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="auth-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h2 id="auth-modal-title" class="font-display headline-md">Entrar (Simulado)</h2>
+        <button id="auth-modal-close" type="button" class="btn-icon" aria-label="Fechar">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p class="body-md">Escolha um perfil de teste:</p>
+      <button type="button" data-login-perfil="cliente" class="btn-primary btn-full">Entrar como Cliente</button>
+      <button type="button" data-login-perfil="mensalista" class="btn-secondary btn-full">Entrar como Mensalista</button>
+      <button type="button" data-login-perfil="admin" class="btn-secondary btn-full">Entrar como Admin</button>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/produto.js"></script>
+</body>
+</html>

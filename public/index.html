@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uord — Esporte, Comunidade e Performance</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Commissioner:wght@400;600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo">
+        <svg viewBox="0 0 36 28" fill="none" aria-hidden="true">
+          <path d="M3 23L5.5 7.5L13 14.5L18 4L23 14.5L30.5 7.5L33 23H3Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" fill="currentColor" fill-opacity="0.18"></path>
+          <path d="M5 26H31" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+        </svg>
+        <span>UORD</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navegação principal">
+        <a href="/fut" class="nav-link">Fut</a>
+        <a href="/store" class="nav-link">Store</a>
+        <a href="/ranking" class="nav-link">Ranking</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" data-auth-btn class="btn-secondary hide-mobile">Entrar</button>
+
+        <button id="btn-carrinho" type="button" aria-label="Abrir carrinho" class="btn-icon">
+          <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+          <span id="cart-count" class="badge-numeric">0</span>
+        </button>
+
+        <button id="btn-menu-mobile" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-nav" class="btn-icon show-mobile-only">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" hidden class="mobile-nav show-mobile-only">
+      <nav class="mobile-nav-links" aria-label="Navegação mobile">
+        <a href="/fut" class="nav-link">Fut</a>
+        <a href="/store" class="nav-link">Store</a>
+        <a href="/ranking" class="nav-link">Ranking</a>
+        <button type="button" data-auth-btn class="btn-secondary btn-full">Entrar</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="badge-status">Uord Fut &amp; Uord Store</span>
+          <h1 class="font-display display-xl">Mais que futsal,<br>uma comunidade!</h1>
+          <svg width="160" height="10" viewBox="0 0 150 10" fill="none" aria-hidden="true" style="color: var(--color-primary)">
+            <path d="M2 7C42 2 105 2 148 6" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path>
+          </svg>
+          <p class="body-lg" style="max-width: 56ch;">
+            Futsal todo sábado das 08h às 11h com vagas ilimitadas (lista aberta toda sexta às 14h), ranking oficial e a Uord Store com entrega grátis.
+          </p>
+          <div class="hero-actions">
+            <a href="/fut" class="btn-primary">
+              <span class="material-symbols-outlined" aria-hidden="true">sports_soccer</span>
+              <span>Quero ser mensalista</span>
+            </a>
+            <a href="/store" class="btn-secondary">Ver a loja</a>
+          </div>
+        </div>
+
+        <div class="hero-mascot">
+          <div class="mascot-frame">
+            <img src="/img/mascote.jpg" alt="Mascote oficial do Uord Fut">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PRÓXIMO JOGO -->
+    <section id="proximo-jogo" class="section">
+      <div class="container">
+        <div class="card-elevated">
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+              <span class="badge-status">Próximo jogo</span>
+              <span id="jogo-meta" class="mono text-muted">Carregando sábado...</span>
+            </div>
+            <h2 id="jogo-titulo" class="font-display headline-lg">Sábado na Quadra Uord</h2>
+            <p id="jogo-detalhe" class="body-md">
+              Vagas ilimitadas • Lista abre toda sexta-feira às 14h. Confirme seu nome para jogar.
+            </p>
+            <p id="presenca-feedback" class="feedback-msg" hidden></p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start;">
+            <button id="btn-presenca" type="button" class="btn-primary">Confirmar presença</button>
+            <span id="jogo-confirmados" class="mono text-muted" style="font-size: 13px;">0 confirmados na lista</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. COMO FUNCIONA -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="label-sm text-primary">Sem complicação</span>
+            <h2 class="font-display headline-lg">Como funciona em 3 passos</h2>
+          </div>
+        </div>
+
+        <div class="grid-cards grid-3">
+          <article class="card">
+            <span class="mono text-primary" style="font-size: 20px; font-weight: 700;">01</span>
+            <h3 class="title-lg" style="margin-top: 8px;">Escolha seu plano</h3>
+            <p class="body-md" style="margin-top: 6px;">
+              Jogue no Avulso (R$ 35), Plano Mensal (R$ 70) ou Fixo (R$ 70 com eventos patrocinados).
+            </p>
+          </article>
+          <article class="card">
+            <span class="mono text-primary" style="font-size: 20px; font-weight: 700;">02</span>
+            <h3 class="title-lg" style="margin-top: 8px;">Coloque o nome na lista</h3>
+            <p class="body-md" style="margin-top: 6px;">
+              Toda sexta-feira às 14h a lista abre. É obrigatório confirmar presença para jogar no sábado.
+            </p>
+          </article>
+          <article class="card">
+            <span class="mono text-primary" style="font-size: 20px; font-weight: 700;">03</span>
+            <h3 class="title-lg" style="margin-top: 8px;">Jogue e pontue no ranking</h3>
+            <p class="body-md" style="margin-top: 6px;">
+              Das 08h às 11h em quadra. Gols, assistências e jogos atualizam o ranking oficial da galera.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANKING RESUMIDO -->
+    <section id="ranking" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="label-sm text-primary">Temporada atual</span>
+            <h2 class="font-display headline-lg">Ranking dos Mensalistas</h2>
+          </div>
+          <a href="/ranking" class="btn-secondary">Ver ranking completo</a>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="table-standard">
+            <thead>
+              <tr>
+                <th>Pos</th>
+                <th>Jogador</th>
+                <th class="text-right">Jogos</th>
+                <th class="text-right">Gols</th>
+                <th class="text-right">Assist.</th>
+                <th class="text-right">Pontos</th>
+              </tr>
+            </thead>
+            <tbody id="ranking-body">
+              <tr>
+                <td colspan="6" class="body-md">Carregando ranking...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DESTAQUES DA STORE -->
+    <section id="uord-store" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="label-sm text-primary">Entrega grátis</span>
+            <h2 class="font-display headline-lg">Destaques da Uord Store</h2>
+          </div>
+          <a href="/store" class="btn-secondary">Ver todos os produtos</a>
+        </div>
+
+        <div id="store-destaques" class="grid-cards grid-4">
+          <p class="body-md">Carregando produtos...</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="font-display headline-md">UORD FUT &amp; STORE</strong>
+        <p class="body-md">Futsal todo sábado das 08h às 11h • Loja oficial com entrega sem frete.</p>
+      </div>
+      <div style="display: flex; gap: 16px;">
+        <a href="/fut" class="nav-link">Fut</a>
+        <a href="/store" class="nav-link">Store</a>
+        <a href="/ranking" class="nav-link">Ranking</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal de Login Simulado (Fase 1/2) -->
+  <div id="auth-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h2 id="auth-modal-title" class="font-display headline-md">Entrar (Simulado)</h2>
+        <button id="auth-modal-close" type="button" class="btn-icon" aria-label="Fechar">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p class="body-md">Escolha um perfil de teste para usar as rotas privadas até a Fase 3:</p>
+      <button type="button" data-login-perfil="cliente" class="btn-primary btn-full">Entrar como Cliente</button>
+      <button type="button" data-login-perfil="mensalista" class="btn-secondary btn-full">Entrar como Mensalista</button>
+      <button type="button" data-login-perfil="admin" class="btn-secondary btn-full">Entrar como Admin</button>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>

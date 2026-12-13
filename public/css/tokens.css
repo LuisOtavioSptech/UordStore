@@ -1,0 +1,59 @@
+:root {
+  /* Cores */
+  --color-primary: #FF6B00;
+  --color-on-primary: #0A0A0D;
+  --color-primary-hover: #FF8524;
+  --color-primary-text: #FF8C52;
+  --color-primary-container: #351000;
+  --color-on-primary-container: #FFDBCC;
+  --color-accent: #FFB800;
+  --color-on-accent: #0A0A0D;
+  --color-secondary: #E4E1E7;
+  --color-on-secondary: #141419;
+
+  --color-surface-dim: #08080B;
+  --color-surface: #0D0D11;
+  --color-surface-container-low: #141419;
+  --color-surface-container: #1B1B22;
+  --color-surface-container-high: #24242D;
+  --color-surface-container-highest: #30303B;
+  --color-on-surface: #F5F4F8;
+  --color-on-surface-variant: #B8B5C0;
+
+  --color-outline: #787680;
+  --color-outline-variant: #30303B;
+  --color-outline-accent: #FF6B00;
+  --color-success: #22C55E;
+  --color-on-success: #052E16;
+  --color-error: #FF5449;
+  --color-on-error: #2A2A2A;
+  --color-scrim: #000000;
+
+  /* Fontes */
+  --font-display: 'Barlow Condensed', sans-serif;
+  --font-body: 'Commissioner', sans-serif;
+  --font-mono: 'Red Hat Mono', monospace;
+
+  /* Espaçamento */
+  --gutter-xs: 4px;
+  --gutter-sm: 8px;
+  --gutter-md: 16px;
+  --gutter-lg: 24px;
+  --gutter-xl: 32px;
+  --section-sm: 48px;
+  --section-lg: 80px;
+
+  /* Bordas */
+  --radius-sm: 4px;
+  --radius-default: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Movimento */
+  --duration-state: 150ms;
+  --duration-enter: 240ms;
+  --ease-state: ease-out;
+  --ease-enter: cubic-bezier(0.2, 0, 0, 1);
+}

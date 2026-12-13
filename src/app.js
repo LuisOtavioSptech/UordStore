@@ -1,3 +1,4 @@
+const path = require('path');
 const express = require('express');
 const authRoutes = require('./routes/authRoutes');
 const produtosRoutes = require('./routes/produtosRoutes');
@@ -33,8 +34,34 @@ app.use('/api/pedidos', pedidosRoutes);
 app.use('/api/pagamentos', pagamentosRoutes);
 app.use('/api/webhooks', webhooksRoutes);
 
-app.use((req, res) => {
+const publicDir = path.join(__dirname, '..', 'public');
+app.use(express.static(publicDir));
+
+const paginas = {
+  '/': 'index.html',
+  '/fut': 'mensaleiros.html',
+  '/mensaleiros': 'mensaleiros.html',
+  '/store': 'store.html',
+  '/produto': 'produto.html',
+  '/carrinho': 'carrinho.html',
+  '/pagamento': 'pagamento.html',
+  '/ranking': 'ranking.html',
+};
+
+for (const [rota, arquivo] of Object.entries(paginas)) {
+  app.get(rota, (req, res, next) => {
+    res.sendFile(path.join(publicDir, arquivo), (err) => {
+      if (err) next();
+    });
+  });
+}
+
+app.use('/api', (req, res) => {
   res.status(404).json({ erro: 'Rota não encontrada.' });
+});
+
+app.use((req, res) => {
+  res.status(404).send('Página não encontrada.');
 });
 
 app.use((err, req, res, _next) => {
