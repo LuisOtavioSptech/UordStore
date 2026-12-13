@@ -1,0 +1,462 @@
+<!DOCTYPE html><html lang="pt-BR" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mensaleiros — Uord Fut</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF6B00',
+        'on-primary': '#0A0A0D',
+        'primary-hover': '#FF8524',
+        'primary-text': '#FF8C52',
+        'primary-container': '#351000',
+        'on-primary-container': '#FFDBCC',
+        'accent': '#FFB800',
+        'on-accent': '#0A0A0D',
+        'secondary': '#E4E1E7',
+        'on-secondary': '#141419',
+        'surface': '#0D0D11',
+        'surface-dim': '#08080B',
+        'surface-container-low': '#141419',
+        'surface-container': '#1B1B22',
+        'surface-container-high': '#24242D',
+        'surface-container-highest': '#30303B',
+        'on-surface': '#F5F4F8',
+        'on-surface-variant': '#B8B5C0',
+        'outline': '#787680',
+        'outline-variant': '#30303B',
+        'outline-accent': '#FF6B00',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'error': '#FF5449',
+        'on-error': '#2A2A2A',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '74px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg': ['52px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&amp;family=Commissioner:wght@400;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- MENU DE NAVEGAÇÃO (Shell idêntico às demais telas) -->
+    <header class="sticky top-0 z-50 bg-surface-dim/95 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+        <!-- Logo Uord com Coroa -->
+        <a href="../uord-home/HomeUord.html" class="inline-flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded">
+          <svg class="w-8 h-8 text-accent shrink-0" viewBox="0 0 36 28" fill="none" aria-hidden="true">
+            <path d="M3 23L5.5 7.5L13 14.5L18 4L23 14.5L30.5 7.5L33 23H3Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" fill="currentColor" fill-opacity="0.18"></path>
+            <path d="M5 26H31" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+          </svg>
+          <span class="font-headline text-headline-md italic uppercase tracking-tight text-on-surface group-hover:text-primary-text transition-colors duration-state-change">
+            UORD
+          </span>
+        </a>
+
+        <!-- Links Desktop -->
+        <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#topo-mensaleiros" aria-current="page" class="font-label text-label-lg uppercase text-primary-text border-b-2 border-primary pb-gutter-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded transition-colors duration-state-change">Fut</a>
+          <a href="../uord-store/StoreUord.html" class="font-label text-label-lg uppercase text-on-surface-variant hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded transition-colors duration-state-change">Store</a>
+          <a href="../uord-ranking/RankingUord.html" class="font-label text-label-lg uppercase text-on-surface-variant hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded transition-colors duration-state-change">Ranking</a>
+        </nav>
+
+        <!-- Ações Desktop & Mobile -->
+        <div class="flex items-center gap-gutter-sm md:gap-gutter-md">
+          <!-- COMPONENT: button-secondary -->
+          <button id="btn-entrar-desktop" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="hidden md:inline-flex items-center justify-center h-11 gap-gutter-sm px-gutter-lg rounded border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-lg uppercase tracking-wide hover:border-primary hover:text-primary-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Entrar</span>
+          </button>
+
+          <!-- Carrinho -->
+          <a href="../uord-carrinho/CarrinhoUord.html" id="btn-carrinho" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Abrir carrinho com 0 itens" class="relative inline-flex items-center justify-center w-11 h-11 rounded border border-outline-variant bg-surface-container text-on-surface hover:border-primary hover:text-primary-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+            <!-- COMPONENT: badge-numeric -->
+            <span id="cart-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-2 -right-2 inline-flex items-center justify-center min-w-5 h-5 px-gutter-xs rounded-full bg-primary text-on-primary font-mono text-mono-sm tabular-nums">
+              <span data-design-text-token="mono-sm">0</span>
+            </span>
+          </a>
+
+          <!-- Botão Menu Mobile -->
+          <button id="btn-menu-mobile" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-nav" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded border border-outline-variant bg-surface-container text-on-surface hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Mobile Recolhido -->
+      <div id="mobile-nav" hidden class="md:hidden border-t border-outline-variant bg-surface-container-low px-gutter-lg py-gutter-lg">
+        <nav aria-label="Navegação mobile" class="flex flex-col gap-gutter-md">
+          <a href="#topo-mensaleiros" aria-current="page" class="font-label text-label-lg uppercase text-primary-text py-gutter-xs">Fut</a>
+          <a href="../uord-store/StoreUord.html" class="font-label text-label-lg uppercase text-on-surface py-gutter-xs hover:text-primary-text">Store</a>
+          <a href="../uord-ranking/RankingUord.html" class="font-label text-label-lg uppercase text-on-surface py-gutter-xs hover:text-primary-text">Ranking</a>
+          <button type="button" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded border border-outline-variant bg-surface-container text-on-surface font-label text-label-lg uppercase tracking-wide hover:border-primary">
+            <span data-design-text-token="label-lg">Entrar</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="topo-mensaleiros" class="flex-1">
+
+      <!-- CABEÇALHO MENSALEIROS -->
+      <section class="relative overflow-hidden bg-surface-dim border-b border-outline-variant">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrB1StdkI47Ijujh0qMmrt03ePsrP1VCFHrUlm1ygcjkQYR6FDEHTZaWmNE7wRF2Uw72WbilhZA7_OcBdhowTVE9BFdyirxEGxnXQCM-IjvNb9JAXtFExNsgiLwHBNDbD3vG4VjxRnChWgGaO0qXtk-fqfxsmI5yxDY_E0UROPC1LIQOkX0RhbuEqv6mLOrHvB9AOU2qfNELK-8odmA67TCfTzUg56yK1RG4VuqNqdwRcPwYj93Wi7u2cw" alt="Quadra de futsal iluminada à noite" class="absolute inset-0 w-full h-full object-cover object-center opacity-35">
+        <div class="absolute inset-0 bg-gradient-to-r from-surface-dim via-surface-dim/90 to-surface-dim/70" aria-hidden="true"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl py-section-sm md:py-section-lg flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col items-start gap-gutter-md">
+            <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface-container/90 border border-outline-variant">
+              <svg class="w-4 h-4 text-accent" viewBox="0 0 36 28" fill="none" aria-hidden="true">
+                <path d="M3 23L5.5 7.5L13 14.5L18 4L23 14.5L30.5 7.5L33 23H3Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" fill="currentColor"></path>
+              </svg>
+              <span class="font-label text-label-sm uppercase tracking-wider text-on-surface" data-design-text-token="label-sm">Uord Fut • Sábados 08h às 11h</span>
+            </div>
+
+            <h1 class="font-display text-display-xl-mobile md:text-display-xl italic uppercase text-on-surface">
+              Área dos <span class="text-primary">mensaleiros</span>
+            </h1>
+
+            <svg class="w-56 md:w-72 h-3 text-primary -mt-gutter-sm" viewBox="0 0 290 12" fill="none" aria-hidden="true">
+              <path d="M2 8C80 2 205 2 286 7" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path>
+            </svg>
+
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              Escolha como você entra em quadra todo sábado: pacote avulso para convidados, plano mensal ou vaga fixa de mensaleiro.
+            </p>
+          </div>
+
+          <div class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-surface-container border border-outline-variant shrink-0">
+            <span class="material-symbols-outlined text-primary-text text-title-lg" aria-hidden="true">location_on</span>
+            <div>
+              <p class="font-label text-label-sm uppercase text-on-surface" data-design-text-token="label-sm">Quadra Uord Fut</p>
+              <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Futsal • 3 horas por sábado</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GRADE DE PLANOS: AVULSO, MENSAL, MENSALEIRO FIXO -->
+      <section aria-label="Planos para mensaleiros" class="py-section-sm md:py-section-lg bg-surface">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl flex flex-col gap-gutter-xl">
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+            <!-- 1. PACOTE AVULSO -->
+            <article data-plan="Pacote Avulso" class="plan-card h-full flex flex-col justify-between gap-gutter-lg p-gutter-lg md:p-gutter-xl rounded-lg bg-surface-container border border-outline-variant hover:border-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Visitante</span>
+                  <span class="material-symbols-outlined text-title-lg text-primary-text" aria-hidden="true">sports_soccer</span>
+                </header>
+
+                <div>
+                  <h2 class="font-headline text-headline-lg italic uppercase text-on-surface" data-design-text-token="headline-lg">
+                    Pacote Avulso
+                  </h2>
+                  <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs" data-design-text-token="body-md">
+                    Ideal para quem foi convidado e quer jogar um sábado específico.
+                  </p>
+                </div>
+
+                <div class="py-gutter-md border-y border-outline-variant flex items-baseline gap-gutter-xs">
+                  <span class="font-mono text-headline-lg text-primary-text tabular-nums" data-design-text-token="headline-lg">R$ 00,00</span>
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">/ jogo</span>
+                </div>
+
+                <ul class="flex flex-col gap-gutter-sm">
+                  <li class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface">
+                    <span class="material-symbols-outlined text-title-md text-primary-text" aria-hidden="true">check_circle</span>
+                    <span>Acesso a 1 sábado (08h às 11h)</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface">
+                    <span class="material-symbols-outlined text-title-md text-primary-text" aria-hidden="true">check_circle</span>
+                    <span>Coletes e bolas oficiais na quadra</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface">
+                    <span class="material-symbols-outlined text-title-md text-primary-text" aria-hidden="true">check_circle</span>
+                    <span>Vaga sujeita à disponibilidade semanal</span>
+                  </li>
+                </ul>
+              </div>
+
+              <button type="button" data-select-plan="Pacote Avulso" class="select-plan-btn w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-lg uppercase tracking-wide hover:border-primary hover:text-primary-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Escolher Avulso</span>
+              </button>
+            </article>
+
+            <!-- 2. PLANO MENSAL -->
+            <article data-plan="Plano Mensal" class="plan-card h-full flex flex-col justify-between gap-gutter-lg p-gutter-lg md:p-gutter-xl rounded-lg bg-surface-container border border-outline-variant hover:border-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Recorrente</span>
+                  <span class="material-symbols-outlined text-title-lg text-primary-text" aria-hidden="true">calendar_month</span>
+                </header>
+
+                <div>
+                  <h2 class="font-headline text-headline-lg italic uppercase text-on-surface" data-design-text-token="headline-lg">
+                    Mensal
+                  </h2>
+                  <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs" data-design-text-token="body-md">
+                    Para quem joga com frequência e quer fechar o mês com praticidade.
+                  </p>
+                </div>
+
+                <div class="py-gutter-md border-y border-outline-variant flex items-baseline gap-gutter-xs">
+                  <span class="font-mono text-headline-lg text-primary-text tabular-nums" data-design-text-token="headline-lg">R$ 00,00</span>
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">/ mês</span>
+                </div>
+
+                <ul class="flex flex-col gap-gutter-sm">
+                  <li class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface">
+                    <span class="material-symbols-outlined text-title-md text-primary-text" aria-hidden="true">check_circle</span>
+                    <span>Todos os sábados do mês (08h às 11h)</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface">
+                    <span class="material-symbols-outlined text-title-md text-primary-text" aria-hidden="true">check_circle</span>
+                    <span>Confirmação de presença em poucos cliques</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface">
+                    <span class="material-symbols-outlined text-title-md text-primary-text" aria-hidden="true">check_circle</span>
+                    <span>Pontuação válida no Ranking Uord Fut</span>
+                  </li>
+                </ul>
+              </div>
+
+              <button type="button" data-select-plan="Plano Mensal" class="select-plan-btn w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-lg uppercase tracking-wide hover:border-primary hover:text-primary-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Escolher Mensal</span>
+              </button>
+            </article>
+
+            <!-- 3. MENSALEIRO FIXO (DESTAQUE) -->
+            <article data-plan="Mensaleiro Fixo" class="plan-card h-full flex flex-col justify-between gap-gutter-lg p-gutter-lg md:p-gutter-xl rounded-lg bg-surface-container border-2 border-primary">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <!-- COMPONENT: badge-status -->
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container border border-primary font-label text-label-sm uppercase">
+                    <span data-design-text-token="label-sm">Vaga garantida</span>
+                  </span>
+                  <svg class="w-6 h-6 text-accent" viewBox="0 0 36 28" fill="none" aria-hidden="true">
+                    <path d="M3 23L5.5 7.5L13 14.5L18 4L23 14.5L30.5 7.5L33 23H3Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" fill="currentColor" fill-opacity="0.25"></path>
+                  </svg>
+                </header>
+
+                <div>
+                  <h2 class="font-headline text-headline-lg italic uppercase text-on-surface" data-design-text-token="headline-lg">
+                    Mensaleiro Fixo
+                  </h2>
+                  <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs" data-design-text-token="body-md">
+                    Titular da lista todos os sábados, com prioridade total na comunidade.
+                  </p>
+                </div>
+
+                <div class="py-gutter-md border-y border-outline-variant flex items-baseline gap-gutter-xs">
+                  <span class="font-mono text-headline-lg text-primary-text tabular-nums" data-design-text-token="headline-lg">R$ 00,00</span>
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">/ mês</span>
+                </div>
+
+                <ul class="flex flex-col gap-gutter-sm">
+                  <li class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface">
+                    <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">check_circle</span>
+                    <span>Vaga fixa garantida todo sábado (08h às 11h)</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface">
+                    <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">check_circle</span>
+                    <span>Estatísticas completas e destaque no Ranking</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface">
+                    <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">check_circle</span>
+                    <span>Prioridade em torneios, eventos e promoções</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- COMPONENT: button-primary -->
+              <button type="button" data-select-plan="Mensaleiro Fixo" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="select-plan-btn w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-primary text-on-primary font-label text-label-lg uppercase tracking-wide hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Ser Mensaleiro Fixo</span>
+              </button>
+            </article>
+
+          </div>
+
+          <!-- BARRA DE CONFIRMAÇÃO DO PLANO SELECIONADO -->
+          <div class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-primary-text" data-design-text-token="label-sm">Plano selecionado</span>
+              <p id="selected-plan-title" class="font-headline text-headline-md italic uppercase text-on-surface" data-design-text-token="headline-md">
+                Mensaleiro Fixo — R$ 00,00
+              </p>
+              <p id="plan-feedback" class="font-body text-body-md text-on-surface-variant" aria-live="polite">
+                Pagamento rápido via Pix ou cartão para liberar sua vaga na quadra.
+              </p>
+            </div>
+
+            <a href="../uord-pagamento/PagamentoUord.html" class="w-full md:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-primary text-on-primary font-label text-label-lg uppercase tracking-wide hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_2</span>
+              <span data-design-text-token="label-lg">Ir para pagamento</span>
+            </a>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- RODAPÉ (Shell idêntico às demais telas) -->
+    <footer class="bg-surface-dim border-t border-outline-variant py-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl flex flex-col md:flex-row items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <svg class="w-6 h-6 text-accent" viewBox="0 0 36 28" fill="none" aria-hidden="true">
+            <path d="M3 23L5.5 7.5L13 14.5L18 4L23 14.5L30.5 7.5L33 23H3Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"></path>
+          </svg>
+          <span class="font-headline text-headline-md italic uppercase text-on-surface">UORD</span>
+          <span class="font-body text-body-md text-on-surface-variant">• Esporte, Comunidade e Performance</span>
+        </div>
+
+        <nav aria-label="Redes sociais do Uord" class="flex flex-wrap items-center justify-center gap-gutter-md">
+          <a href="#instagram" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container text-on-surface hover:border-primary hover:text-primary-text font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
+            <span data-design-text-token="label-sm">Instagram @uord_fut</span>
+          </a>
+          <a href="#tiktok" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container text-on-surface hover:border-primary hover:text-primary-text font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">music_note</span>
+            <span data-design-text-token="label-sm">TikTok @uord_fut</span>
+          </a>
+          <a href="#youtube" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container text-on-surface hover:border-primary hover:text-primary-text font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_circle</span>
+            <span data-design-text-token="label-sm">YouTube Uord Fut</span>
+          </a>
+          <a href="#whatsapp" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container text-on-surface hover:border-primary hover:text-primary-text font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">forum</span>
+            <span data-design-text-token="label-sm">WhatsApp Comunidade</span>
+          </a>
+        </nav>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // Menu mobile recolhido
+      var menuBtn = document.getElementById('btn-menu-mobile');
+      var mobileNav = document.getElementById('mobile-nav');
+      if (menuBtn && mobileNav) {
+        menuBtn.addEventListener('click', function () {
+          var isHidden = mobileNav.hasAttribute('hidden');
+          if (isHidden) {
+            mobileNav.removeAttribute('hidden');
+            menuBtn.setAttribute('aria-expanded', 'true');
+            menuBtn.setAttribute('aria-label', 'Fechar menu');
+          } else {
+            mobileNav.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            menuBtn.setAttribute('aria-label', 'Abrir menu');
+          }
+        });
+      }
+
+      // Seleção de plano
+      var selectedTitle = document.getElementById('selected-plan-title');
+      var planCards = document.querySelectorAll('.plan-card');
+      var planButtons = document.querySelectorAll('.select-plan-btn');
+
+      planButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var plan = btn.getAttribute('data-select-plan') || 'Mensaleiro Fixo';
+          if (selectedTitle) {
+            selectedTitle.textContent = plan + ' — R$ 00,00';
+          }
+          planCards.forEach(function (card) {
+            var isMatch = card.getAttribute('data-plan') === plan;
+            if (isMatch) {
+              card.classList.remove('border', 'border-outline-variant');
+              card.classList.add('border-2', 'border-primary');
+            } else {
+              card.classList.remove('border-2', 'border-primary');
+              card.classList.add('border', 'border-outline-variant');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

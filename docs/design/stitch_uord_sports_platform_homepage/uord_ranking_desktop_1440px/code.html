@@ -1,0 +1,580 @@
+<!DOCTYPE html><html lang="pt-BR" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ranking dos Mensalistas — Uord Fut</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF6B00',
+        'on-primary': '#0A0A0D',
+        'primary-hover': '#FF8524',
+        'primary-text': '#FF8C52',
+        'primary-container': '#351000',
+        'on-primary-container': '#FFDBCC',
+        'accent': '#FFB800',
+        'on-accent': '#0A0A0D',
+        'secondary': '#E4E1E7',
+        'on-secondary': '#141419',
+        'surface': '#0D0D11',
+        'surface-dim': '#08080B',
+        'surface-container-low': '#141419',
+        'surface-container': '#1B1B22',
+        'surface-container-high': '#24242D',
+        'surface-container-highest': '#30303B',
+        'on-surface': '#F5F4F8',
+        'on-surface-variant': '#B8B5C0',
+        'outline': '#787680',
+        'outline-variant': '#30303B',
+        'outline-accent': '#FF6B00',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'error': '#FF5449',
+        'on-error': '#2A2A2A',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '74px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg': ['52px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&amp;family=Commissioner:wght@400;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- MENU DE NAVEGAÇÃO (Shell idêntico às demais telas) -->
+    <header class="sticky top-0 z-50 bg-surface-dim/95 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+        <!-- Logo Uord com Coroa -->
+        <a href="../uord-home/HomeUord.html" class="inline-flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded">
+          <svg class="w-8 h-8 text-accent shrink-0" viewBox="0 0 36 28" fill="none" aria-hidden="true">
+            <path d="M3 23L5.5 7.5L13 14.5L18 4L23 14.5L30.5 7.5L33 23H3Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" fill="currentColor" fill-opacity="0.18"></path>
+            <path d="M5 26H31" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+          </svg>
+          <span class="font-headline text-headline-md italic uppercase tracking-tight text-on-surface group-hover:text-primary-text transition-colors duration-state-change">
+            UORD
+          </span>
+        </a>
+
+        <!-- Links Desktop -->
+        <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../uord-home/HomeUord.html#uord-fut" class="font-label text-label-lg uppercase text-on-surface-variant hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded transition-colors duration-state-change">Fut</a>
+          <a href="../uord-store/StoreUord.html" class="font-label text-label-lg uppercase text-on-surface-variant hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded transition-colors duration-state-change">Store</a>
+          <a href="#topo-ranking" aria-current="page" class="font-label text-label-lg uppercase text-primary-text border-b-2 border-primary pb-gutter-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded transition-colors duration-state-change">Ranking</a>
+        </nav>
+
+        <!-- Ações Desktop & Mobile -->
+        <div class="flex items-center gap-gutter-sm md:gap-gutter-md">
+          <!-- COMPONENT: button-secondary -->
+          <button id="btn-entrar-desktop" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="hidden md:inline-flex items-center justify-center h-11 gap-gutter-sm px-gutter-lg rounded border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-lg uppercase tracking-wide hover:border-primary hover:text-primary-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Entrar</span>
+          </button>
+
+          <!-- Carrinho -->
+          <a href="../uord-carrinho/CarrinhoUord.html" id="btn-carrinho" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Abrir carrinho com 0 itens" class="relative inline-flex items-center justify-center w-11 h-11 rounded border border-outline-variant bg-surface-container text-on-surface hover:border-primary hover:text-primary-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+            <!-- COMPONENT: badge-numeric -->
+            <span id="cart-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-2 -right-2 inline-flex items-center justify-center min-w-5 h-5 px-gutter-xs rounded-full bg-primary text-on-primary font-mono text-mono-sm tabular-nums">
+              <span data-design-text-token="mono-sm">0</span>
+            </span>
+          </a>
+
+          <!-- Botão Menu Mobile -->
+          <button id="btn-menu-mobile" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-nav" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded border border-outline-variant bg-surface-container text-on-surface hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Mobile Recolhido -->
+      <div id="mobile-nav" hidden class="md:hidden border-t border-outline-variant bg-surface-container-low px-gutter-lg py-gutter-lg">
+        <nav aria-label="Navegação mobile" class="flex flex-col gap-gutter-md">
+          <a href="../uord-home/HomeUord.html#uord-fut" class="font-label text-label-lg uppercase text-on-surface py-gutter-xs hover:text-primary-text">Fut</a>
+          <a href="../uord-store/StoreUord.html" class="font-label text-label-lg uppercase text-on-surface py-gutter-xs hover:text-primary-text">Store</a>
+          <a href="#topo-ranking" aria-current="page" class="font-label text-label-lg uppercase text-primary-text py-gutter-xs">Ranking</a>
+          <button type="button" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded border border-outline-variant bg-surface-container text-on-surface font-label text-label-lg uppercase tracking-wide hover:border-primary">
+            <span data-design-text-token="label-lg">Entrar</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="topo-ranking" class="flex-1">
+
+      <!-- CABEÇALHO DO RANKING -->
+      <section class="relative overflow-hidden bg-surface-dim border-b border-outline-variant">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9VAWcHmIamIjIQ64QQlcwYbngUBY5IdfETpFQB89YeIUEO_JmD6yKUj0g-UXrGfJY80J3eARkQpt6icENGU09rEG9hg71E-A5gslT7HdbgxAuxFTvqJgSgbPYg4cKfKUTS9tzj6hQiQprn8YpqxiWhQzsJGmJ_p_DoTcwjmpX2RztwoHmYDI2BIT8woMN9MGJ3S81QapOEgEzglCFAcyGSRp_2zx429dDTiErvuJqNv54h2W8WvgS_w" alt="Fundo noturno da quadra Uord Fut" class="absolute inset-0 w-full h-full object-cover object-center opacity-35">
+        <div class="absolute inset-0 bg-gradient-to-r from-surface-dim via-surface-dim/90 to-surface-dim/70" aria-hidden="true"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl py-section-sm md:py-section-lg flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col items-start gap-gutter-md">
+            <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface-container/90 border border-outline-variant">
+              <svg class="w-4 h-4 text-accent" viewBox="0 0 36 28" fill="none" aria-hidden="true">
+                <path d="M3 23L5.5 7.5L13 14.5L18 4L23 14.5L30.5 7.5L33 23H3Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" fill="currentColor"></path>
+              </svg>
+              <span class="font-label text-label-sm uppercase tracking-wider text-on-surface" data-design-text-token="label-sm">Uord Fut • Temporada Oficial</span>
+            </div>
+
+            <h1 class="font-display text-display-xl-mobile md:text-display-xl italic uppercase text-on-surface">
+              Ranking dos <span class="text-primary">mensalistas</span>
+            </h1>
+
+            <svg class="w-56 md:w-72 h-3 text-primary -mt-gutter-sm" viewBox="0 0 290 12" fill="none" aria-hidden="true">
+              <path d="M2 8C80 2 205 2 286 7" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path>
+            </svg>
+
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              Estatísticas ilustrativas dos jogos de sábado (08h às 11h) com presenças, gols, assistências, vitórias e pontuação.
+            </p>
+          </div>
+
+          <a href="../uord-home/HomeUord.html#proximo-jogo" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-primary text-on-primary font-label text-label-lg uppercase tracking-wide hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-lg">Confirmar próximo jogo</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- PÓDIO TOP 3 MENSALISTAS -->
+      <section aria-label="Pódio dos três primeiros colocados" class="py-section-sm bg-surface-container-low border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg italic uppercase text-on-surface">
+              Pódio da temporada
+            </h2>
+            <span class="font-mono text-mono-sm text-primary-text uppercase" data-design-text-token="mono-sm">Top 3 Geral</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- 1º Lugar -->
+            <article class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-surface-container border-2 border-accent">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="inline-flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">crown</span>
+                  <span class="font-mono text-headline-md text-accent tabular-nums" data-design-text-token="headline-md">01º</span>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container border border-primary font-label text-label-sm uppercase" data-design-text-token="label-sm">Líder</span>
+              </header>
+
+              <div>
+                <h3 class="font-headline text-headline-lg italic uppercase text-on-surface" data-design-text-token="headline-lg">Lucas Ferreira</h3>
+                <p class="font-mono text-headline-md text-primary-text tabular-nums" data-design-text-token="headline-md">45 pts</p>
+              </div>
+
+              <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                <div>
+                  <p class="font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Jogos</p>
+                  <p class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">12</p>
+                </div>
+                <div>
+                  <p class="font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Gols</p>
+                  <p class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">18</p>
+                </div>
+                <div>
+                  <p class="font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Assist.</p>
+                  <p class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">09</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- 2º Lugar -->
+            <article class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-surface-container border border-outline-variant">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-headline-md text-accent tabular-nums" data-design-text-token="headline-md">02º</span>
+                <span class="font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Mensalista</span>
+              </header>
+
+              <div>
+                <h3 class="font-headline text-headline-lg italic uppercase text-on-surface" data-design-text-token="headline-lg">Matheus Costa</h3>
+                <p class="font-mono text-headline-md text-primary-text tabular-nums" data-design-text-token="headline-md">41 pts</p>
+              </div>
+
+              <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                <div>
+                  <p class="font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Jogos</p>
+                  <p class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">11</p>
+                </div>
+                <div>
+                  <p class="font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Gols</p>
+                  <p class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">15</p>
+                </div>
+                <div>
+                  <p class="font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Assist.</p>
+                  <p class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">11</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- 3º Lugar -->
+            <article class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-surface-container border border-outline-variant">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-headline-md text-accent tabular-nums" data-design-text-token="headline-md">03º</span>
+                <span class="font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Mensalista</span>
+              </header>
+
+              <div>
+                <h3 class="font-headline text-headline-lg italic uppercase text-on-surface" data-design-text-token="headline-lg">Gabriel Oliveira</h3>
+                <p class="font-mono text-headline-md text-primary-text tabular-nums" data-design-text-token="headline-md">38 pts</p>
+              </div>
+
+              <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                <div>
+                  <p class="font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Jogos</p>
+                  <p class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">12</p>
+                </div>
+                <div>
+                  <p class="font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Gols</p>
+                  <p class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">12</p>
+                </div>
+                <div>
+                  <p class="font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Assist.</p>
+                  <p class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">14</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TABELA COMPLETA DE ESTATÍSTICAS -->
+      <section aria-label="Classificação completa dos mensalistas" class="py-section-sm md:py-section-lg bg-surface">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl flex flex-col gap-gutter-lg">
+
+          <!-- Barra de Busca e Ordenação -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Ordenar ranking por critério">
+              <button type="button" role="tab" aria-selected="true" data-sort="pontos" class="sort-tab px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg uppercase transition-colors duration-state-change">
+                Pontuação
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-sort="gols" class="sort-tab px-gutter-md py-gutter-sm rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-lg uppercase transition-colors duration-state-change">
+                Gols
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-sort="assist" class="sort-tab px-gutter-md py-gutter-sm rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-lg uppercase transition-colors duration-state-change">
+                Assistências
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-sort="jogos" class="sort-tab px-gutter-md py-gutter-sm rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-lg uppercase transition-colors duration-state-change">
+                Presenças
+              </button>
+            </div>
+
+            <div class="w-full md:w-72">
+              <label for="search-player" class="sr-only">Buscar mensalista por nome</label>
+              <input id="search-player" type="search" placeholder="Buscar mensalista..." class="w-full px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container text-on-surface font-body text-body-md placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-primary">
+            </div>
+          </div>
+
+          <!-- COMPONENT: table-standard -->
+          <div class="w-full overflow-x-auto rounded-md border border-outline-variant bg-surface-container">
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container-high border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-gutter-md text-on-surface-variant uppercase">
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Pos</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-gutter-md text-on-surface-variant uppercase">
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Mensalista</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-gutter-md text-right text-on-surface-variant uppercase">
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Jogos</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-gutter-md text-right text-on-surface-variant uppercase">
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Gols</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-gutter-md text-right text-on-surface-variant uppercase">
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Assist.</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-gutter-md text-right text-on-surface-variant uppercase">
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Vitórias</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-gutter-md text-right text-on-surface-variant uppercase">
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Pontos</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="ranking-tbody" class="divide-y divide-outline-variant">
+                  <tr data-name="lucas ferreira" data-jogos="12" data-gols="18" data-assist="9" data-vitorias="9" data-pontos="45" class="ranking-row hover:bg-surface-container-high transition-colors duration-state-change">
+                    <td class="pos-cell px-gutter-md py-gutter-md font-mono text-mono-md text-accent tabular-nums">01</td>
+                    <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface">Lucas Ferreira</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">12</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">18</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">09</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">09</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-primary-text tabular-nums">45</td>
+                  </tr>
+
+                  <tr data-name="matheus costa" data-jogos="11" data-gols="15" data-assist="11" data-vitorias="8" data-pontos="41" class="ranking-row hover:bg-surface-container-high transition-colors duration-state-change">
+                    <td class="pos-cell px-gutter-md py-gutter-md font-mono text-mono-md text-accent tabular-nums">02</td>
+                    <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface">Matheus Costa</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">11</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">15</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">11</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">08</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-primary-text tabular-nums">41</td>
+                  </tr>
+
+                  <tr data-name="gabriel oliveira" data-jogos="12" data-gols="12" data-assist="14" data-vitorias="8" data-pontos="38" class="ranking-row hover:bg-surface-container-high transition-colors duration-state-change">
+                    <td class="pos-cell px-gutter-md py-gutter-md font-mono text-mono-md text-accent tabular-nums">03</td>
+                    <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface">Gabriel Oliveira</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">12</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">12</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">14</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">08</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-primary-text tabular-nums">38</td>
+                  </tr>
+
+                  <tr data-name="rafael souza" data-jogos="10" data-gols="11" data-assist="8" data-vitorias="7" data-pontos="34" class="ranking-row hover:bg-surface-container-high transition-colors duration-state-change">
+                    <td class="pos-cell px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface-variant tabular-nums">04</td>
+                    <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface">Rafael Souza</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">10</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">11</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">08</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">07</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-primary-text tabular-nums">34</td>
+                  </tr>
+
+                  <tr data-name="thiago santos" data-jogos="10" data-gols="9" data-assist="7" data-vitorias="6" data-pontos="29" class="ranking-row hover:bg-surface-container-high transition-colors duration-state-change">
+                    <td class="pos-cell px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface-variant tabular-nums">05</td>
+                    <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface">Thiago Santos</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">10</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">09</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">07</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">06</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-primary-text tabular-nums">29</td>
+                  </tr>
+
+                  <tr data-name="felipe almeida" data-jogos="9" data-gols="8" data-assist="6" data-vitorias="5" data-pontos="26" class="ranking-row hover:bg-surface-container-high transition-colors duration-state-change">
+                    <td class="pos-cell px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface-variant tabular-nums">06</td>
+                    <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface">Felipe Almeida</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">09</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">08</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">06</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">05</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-primary-text tabular-nums">26</td>
+                  </tr>
+
+                  <tr data-name="bruno martins" data-jogos="8" data-gols="6" data-assist="5" data-vitorias="5" data-pontos="23" class="ranking-row hover:bg-surface-container-high transition-colors duration-state-change">
+                    <td class="pos-cell px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface-variant tabular-nums">07</td>
+                    <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface">Bruno Martins</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">08</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">06</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">05</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">05</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-primary-text tabular-nums">23</td>
+                  </tr>
+
+                  <tr data-name="diego rocha" data-jogos="7" data-gols="5" data-assist="4" data-vitorias="4" data-pontos="19" class="ranking-row hover:bg-surface-container-high transition-colors duration-state-change">
+                    <td class="pos-cell px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface-variant tabular-nums">08</td>
+                    <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface">Diego Rocha</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">07</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">05</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">04</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">04</td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-primary-text tabular-nums">19</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- RODAPÉ (Shell idêntico às demais telas) -->
+    <footer class="bg-surface-dim border-t border-outline-variant py-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl flex flex-col md:flex-row items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <svg class="w-6 h-6 text-accent" viewBox="0 0 36 28" fill="none" aria-hidden="true">
+            <path d="M3 23L5.5 7.5L13 14.5L18 4L23 14.5L30.5 7.5L33 23H3Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"></path>
+          </svg>
+          <span class="font-headline text-headline-md italic uppercase text-on-surface">UORD</span>
+          <span class="font-body text-body-md text-on-surface-variant">• Esporte, Comunidade e Performance</span>
+        </div>
+
+        <nav aria-label="Redes sociais do Uord" class="flex flex-wrap items-center justify-center gap-gutter-md">
+          <a href="#instagram" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container text-on-surface hover:border-primary hover:text-primary-text font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
+            <span data-design-text-token="label-sm">Instagram @uord_fut</span>
+          </a>
+          <a href="#tiktok" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container text-on-surface hover:border-primary hover:text-primary-text font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">music_note</span>
+            <span data-design-text-token="label-sm">TikTok @uord_fut</span>
+          </a>
+          <a href="#youtube" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container text-on-surface hover:border-primary hover:text-primary-text font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_circle</span>
+            <span data-design-text-token="label-sm">YouTube Uord Fut</span>
+          </a>
+          <a href="#whatsapp" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container text-on-surface hover:border-primary hover:text-primary-text font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">forum</span>
+            <span data-design-text-token="label-sm">WhatsApp Comunidade</span>
+          </a>
+        </nav>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // Menu mobile recolhido
+      var menuBtn = document.getElementById('btn-menu-mobile');
+      var mobileNav = document.getElementById('mobile-nav');
+      if (menuBtn && mobileNav) {
+        menuBtn.addEventListener('click', function () {
+          var isHidden = mobileNav.hasAttribute('hidden');
+          if (isHidden) {
+            mobileNav.removeAttribute('hidden');
+            menuBtn.setAttribute('aria-expanded', 'true');
+            menuBtn.setAttribute('aria-label', 'Fechar menu');
+          } else {
+            mobileNav.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            menuBtn.setAttribute('aria-label', 'Abrir menu');
+          }
+        });
+      }
+
+      // Ordenação e busca no ranking
+      var tbody = document.getElementById('ranking-tbody');
+      var sortTabs = document.querySelectorAll('.sort-tab');
+      var searchInput = document.getElementById('search-player');
+
+      function updatePositions() {
+        if (!tbody) return;
+        var rows = Array.prototype.slice.call(tbody.querySelectorAll('.ranking-row'));
+        var visibleIndex = 0;
+        rows.forEach(function (row) {
+          if (!row.hasAttribute('hidden')) {
+            visibleIndex += 1;
+            var posCell = row.querySelector('.pos-cell');
+            if (posCell) {
+              posCell.textContent = visibleIndex < 10 ? '0' + visibleIndex : String(visibleIndex);
+            }
+          }
+        });
+      }
+
+      sortTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var key = tab.getAttribute('data-sort') || 'pontos';
+          sortTabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            if (active) {
+              t.classList.remove('bg-surface-container', 'border', 'border-outline-variant', 'text-on-surface-variant');
+              t.classList.add('bg-primary', 'text-on-primary');
+            } else {
+              t.classList.remove('bg-primary', 'text-on-primary');
+              t.classList.add('bg-surface-container', 'border', 'border-outline-variant', 'text-on-surface-variant');
+            }
+          });
+
+          if (tbody) {
+            var rows = Array.prototype.slice.call(tbody.querySelectorAll('.ranking-row'));
+            rows.sort(function (a, b) {
+              var va = parseInt(a.getAttribute('data-' + key) || '0', 10);
+              var vb = parseInt(b.getAttribute('data-' + key) || '0', 10);
+              return vb - va;
+            });
+            rows.forEach(function (r) { tbody.appendChild(r); });
+            updatePositions();
+          }
+        });
+      });
+
+      if (searchInput && tbody) {
+        searchInput.addEventListener('input', function () {
+          var q = (searchInput.value || '').trim().toLowerCase();
+          var rows = tbody.querySelectorAll('.ranking-row');
+          rows.forEach(function (row) {
+            var name = row.getAttribute('data-name') || '';
+            if (!q || name.indexOf(q) !== -1) {
+              row.removeAttribute('hidden');
+            } else {
+              row.setAttribute('hidden', '');
+            }
+          });
+          updatePositions();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

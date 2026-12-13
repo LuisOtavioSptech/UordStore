@@ -1,0 +1,833 @@
+<!DOCTYPE html><html lang="pt-BR" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uord — Esporte, Comunidade e Performance</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF6B00',
+        'on-primary': '#0A0A0D',
+        'primary-hover': '#FF8524',
+        'primary-text': '#FF8C52',
+        'primary-container': '#351000',
+        'on-primary-container': '#FFDBCC',
+        'accent': '#FFB800',
+        'on-accent': '#0A0A0D',
+        'secondary': '#E4E1E7',
+        'on-secondary': '#141419',
+        'surface': '#0D0D11',
+        'surface-dim': '#08080B',
+        'surface-container-low': '#141419',
+        'surface-container': '#1B1B22',
+        'surface-container-high': '#24242D',
+        'surface-container-highest': '#30303B',
+        'on-surface': '#F5F4F8',
+        'on-surface-variant': '#B8B5C0',
+        'outline': '#787680',
+        'outline-variant': '#30303B',
+        'outline-accent': '#FF6B00',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'error': '#FF5449',
+        'on-error': '#2A2A2A',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '74px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg': ['52px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&amp;family=Commissioner:wght@400;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. MENU DE NAVEGAÇÃO -->
+    <header class="sticky top-0 z-50 bg-surface-dim/95 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+        <!-- Logo Uord com Coroa -->
+        <a href="#topo" class="inline-flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded">
+          <svg class="w-8 h-8 text-accent shrink-0" viewBox="0 0 36 28" fill="none" aria-hidden="true">
+            <path d="M3 23L5.5 7.5L13 14.5L18 4L23 14.5L30.5 7.5L33 23H3Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" fill="currentColor" fill-opacity="0.18"></path>
+            <path d="M5 26H31" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+          </svg>
+          <span class="font-headline text-headline-md italic uppercase tracking-tight text-on-surface group-hover:text-primary-text transition-colors duration-state-change">
+            UORD
+          </span>
+        </a>
+
+        <!-- Links Desktop -->
+        <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#uord-fut" class="font-label text-label-lg uppercase text-on-surface-variant hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded transition-colors duration-state-change">Fut</a>
+          <a href="#uord-store" class="font-label text-label-lg uppercase text-on-surface-variant hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded transition-colors duration-state-change">Store</a>
+          <a href="#ranking" class="font-label text-label-lg uppercase text-on-surface-variant hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded transition-colors duration-state-change">Ranking</a>
+        </nav>
+
+        <!-- Ações Desktop & Mobile -->
+        <div class="flex items-center gap-gutter-sm md:gap-gutter-md">
+          <!-- COMPONENT: button-secondary -->
+          <button id="btn-entrar-desktop" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="hidden md:inline-flex items-center justify-center h-11 gap-gutter-sm px-gutter-lg rounded border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-lg uppercase tracking-wide hover:border-primary hover:text-primary-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Entrar</span>
+          </button>
+
+          <!-- Carrinho -->
+          <button id="btn-carrinho" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Abrir carrinho com 0 itens" class="relative inline-flex items-center justify-center w-11 h-11 rounded border border-outline-variant bg-surface-container text-on-surface hover:border-primary hover:text-primary-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+            <!-- COMPONENT: badge-numeric -->
+            <span id="cart-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-2 -right-2 inline-flex items-center justify-center min-w-5 h-5 px-gutter-xs rounded-full bg-primary text-on-primary font-mono text-mono-sm tabular-nums">
+              <span data-design-text-token="mono-sm">0</span>
+            </span>
+          </button>
+
+          <!-- Botão Menu Mobile -->
+          <button id="btn-menu-mobile" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-nav" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded border border-outline-variant bg-surface-container text-on-surface hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Mobile Recolhido -->
+      <div id="mobile-nav" hidden class="md:hidden border-t border-outline-variant bg-surface-container-low px-gutter-lg py-gutter-lg">
+        <nav aria-label="Navegação mobile" class="flex flex-col gap-gutter-md">
+          <a href="#uord-fut" class="font-label text-label-lg uppercase text-on-surface py-gutter-xs hover:text-primary-text">Fut</a>
+          <a href="#uord-store" class="font-label text-label-lg uppercase text-on-surface py-gutter-xs hover:text-primary-text">Store</a>
+          <a href="#ranking" class="font-label text-label-lg uppercase text-on-surface py-gutter-xs hover:text-primary-text">Ranking</a>
+          <button type="button" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded border border-outline-variant bg-surface-container text-on-surface font-label text-label-lg uppercase tracking-wide hover:border-primary">
+            <span data-design-text-token="label-lg">Entrar</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="topo" class="flex-1">
+
+      <!-- 2. HERO EM TELA CHEIA -->
+      <section class="relative min-h-[680px] lg:min-h-[780px] flex items-center overflow-hidden bg-surface-dim border-b border-outline-variant">
+        <!-- Fundo Noite de Quadra + Alambrado + Refletores -->
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9VAWcHmIamIjIQ64QQlcwYbngUBY5IdfETpFQB89YeIUEO_JmD6yKUj0g-UXrGfJY80J3eARkQpt6icENGU09rEG9hg71E-A5gslT7HdbgxAuxFTvqJgSgbPYg4cKfKUTS9tzj6hQiQprn8YpqxiWhQzsJGmJ_p_DoTcwjmpX2RztwoHmYDI2BIT8woMN9MGJ3S81QapOEgEzglCFAcyGSRp_2zx429dDTiErvuJqNv54h2W8WvgS_w" alt="Quadra de futsal iluminada à noite com alambrado e refletores" class="absolute inset-0 w-full h-full object-cover object-center opacity-55">
+        <!-- Scrim em camadas para legibilidade absoluta -->
+        <div class="absolute inset-0 bg-gradient-to-r from-surface-dim via-surface-dim/85 to-surface-dim/45" aria-hidden="true"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-surface-dim/60" aria-hidden="true"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto w-full px-gutter-lg md:px-gutter-xl py-section-sm md:py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- Texto & CTAs -->
+          <div class="lg:col-span-7 flex flex-col items-start gap-gutter-lg">
+            <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface-container/90 border border-outline-variant">
+              <svg class="w-4 h-4 text-accent" viewBox="0 0 36 28" fill="none" aria-hidden="true">
+                <path d="M3 23L5.5 7.5L13 14.5L18 4L23 14.5L30.5 7.5L33 23H3Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" fill="currentColor"></path>
+              </svg>
+              <span class="font-label text-label-sm uppercase tracking-wider text-on-surface" data-design-text-token="label-sm">Esporte • Comunidade • Performance</span>
+            </div>
+
+            <h1 class="font-display text-display-xl-mobile md:text-display-xl italic uppercase text-on-surface text-balance">
+              Mais que futsal, <span class="text-primary">uma comunidade!</span>
+            </h1>
+
+            <!-- Detalhe em pincel laranja SVG -->
+            <svg class="w-64 md:w-80 h-3 text-primary -mt-gutter-sm" viewBox="0 0 320 14" fill="none" aria-hidden="true">
+              <path d="M2 10C78 3 210 2 316 8" stroke="currentColor" stroke-width="5" stroke-linecap="round"></path>
+            </svg>
+
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              Futsal todo sábado das 08h às 11h com plano mensal, ranking oficial da galera e a loja Uord Store para você entrar em quadra equipado.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-md w-full sm:w-auto">
+              <!-- COMPONENT: button-with-icon -->
+              <a href="#proximo-jogo" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-primary text-on-primary font-label text-label-lg uppercase tracking-wide hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">sports_soccer</span>
+                <span data-design-text-token="label-lg">Quero ser mensalista</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#uord-store" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded border border-outline-variant bg-surface-container-low/90 text-on-surface font-label text-label-lg uppercase tracking-wide hover:border-primary hover:text-primary-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Ver a loja</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Mascote Uord Fut -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end">
+            <div class="relative w-72 h-72 sm:w-80 sm:h-80 lg:w-[420px] lg:h-[420px] rounded-xl overflow-hidden border border-outline-accent/60 bg-surface-dim shadow-2xl shadow-primary/20">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCsc9cbQ8gMa4VhT0oXXFctTg3Efi4TF2XGhiLuRDAXTtu-6ph9-m9WJ0P-ZUHiEab2xQK1qob6i3SzKI02Gl0rwtoXKtQMRfm1OIjRfxD_nTrEVw9edO6K5RBTD36359CmX7FgSsxWvbqxWELdpc5GcABQgNShfZsMqVgOVyoNEgSRp6aMpOYF9HQrm-v9ogDRRiRgVF0xNcDLIv3S_0xooklb5ubPyUNkQXm3Ng9L1pRTgtvfG3D6nRw" alt="Mascote oficial do Uord Fut vestindo camisa preta e laranja" class="w-full h-full object-cover object-center">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PRÓXIMO JOGO -->
+      <section id="proximo-jogo" class="py-section-sm md:py-section-lg bg-surface border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl">
+          <div class="rounded-lg bg-surface-container border border-outline-accent p-gutter-lg md:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+            <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <!-- COMPONENT: badge-status -->
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container border border-primary font-label text-label-sm uppercase">
+                  <span data-design-text-token="label-sm">Próximo jogo</span>
+                </span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Futsal • 3 horas</span>
+              </div>
+
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg italic uppercase text-on-surface">
+                Sábado em quadra — garanta sua vaga
+              </h2>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-gutter-xs">
+                <div class="flex items-center gap-gutter-sm bg-surface-container-low border border-outline-variant rounded p-gutter-md">
+                  <span class="material-symbols-outlined text-primary-text text-title-lg" aria-hidden="true">calendar_month</span>
+                  <div>
+                    <p class="font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Data</p>
+                    <p class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">Sábado, 19/12</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-gutter-sm bg-surface-container-low border border-outline-variant rounded p-gutter-md">
+                  <span class="material-symbols-outlined text-primary-text text-title-lg" aria-hidden="true">schedule</span>
+                  <div>
+                    <p class="font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Horário</p>
+                    <p class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">08h às 11h</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-gutter-sm bg-surface-container-low border border-outline-variant rounded p-gutter-md">
+                  <span class="material-symbols-outlined text-primary-text text-title-lg" aria-hidden="true">location_on</span>
+                  <div>
+                    <p class="font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Local</p>
+                    <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Quadra Uord Fut</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 flex flex-col items-stretch lg:items-end justify-center gap-gutter-sm">
+              <!-- COMPONENT: button-primary -->
+              <button id="btn-confirmar-presenca" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full lg:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-primary text-on-primary font-label text-label-lg uppercase tracking-wide hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-lg">Confirmar presença</span>
+              </button>
+              <p id="presenca-feedback" class="font-body text-body-md text-on-surface-variant lg:text-right" aria-live="polite">
+                Para mensalistas e visitantes convidados.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. COMO FUNCIONA, EM 3 PASSOS -->
+      <section class="py-section-sm md:py-section-lg bg-surface-container-low border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg italic uppercase text-on-surface">
+              Como funciona
+            </h2>
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose">
+              Do primeiro convite ao apito inicial, em três passos diretos.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Passo 1 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface-container border border-outline-variant">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary-text text-title-lg" aria-hidden="true">how_to_reg</span>
+                <h3 class="font-headline text-headline-md italic uppercase text-on-surface" data-design-text-token="headline-md">1. Escolha seu acesso</h3>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Entre como mensalista fixo para garantir vaga todo sábado ou participe como visitante indicado pela galera.
+              </p>
+            </article>
+
+            <!-- Passo 2 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface-container border border-outline-variant">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary-text text-title-lg" aria-hidden="true">event_available</span>
+                <h3 class="font-headline text-headline-md italic uppercase text-on-surface" data-design-text-token="headline-md">2. Confirme a presença</h3>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Confirme sua ida para o jogo das 08h às 11h e mantenha sua mensalidade em dia em poucos cliques.
+              </p>
+            </article>
+
+            <!-- Passo 3 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface-container border border-outline-variant">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary-text text-title-lg" aria-hidden="true">emoji_events</span>
+                <h3 class="font-headline text-headline-md italic uppercase text-on-surface" data-design-text-token="headline-md">3. Jogue e pontue</h3>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Chegue na Quadra Uord Fut, entre nos times sorteados na hora e acompanhe seus números no ranking oficial.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. UORD FUT: JOGOS SEMANAIS, MENSALISTAS, RANKING, EVENTOS -->
+      <section id="uord-fut" class="py-section-sm md:py-section-lg bg-surface border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="inline-flex items-center gap-gutter-sm">
+                <svg class="w-6 h-6 text-accent" viewBox="0 0 36 28" fill="none" aria-hidden="true">
+                  <path d="M3 23L5.5 7.5L13 14.5L18 4L23 14.5L30.5 7.5L33 23H3Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" fill="currentColor" fill-opacity="0.2"></path>
+                </svg>
+                <span class="font-label text-label-sm uppercase text-primary-text" data-design-text-token="label-sm">Uord Fut</span>
+              </div>
+              <h2 class="font-display text-display-lg-mobile md:text-display-lg italic uppercase text-on-surface">
+                Tudo o que rola no nosso futsal
+              </h2>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant max-w-md">
+              Organização de verdade para quem leva a resenha e a competitividade em quadra a sério.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <!-- Jogos semanais -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface-container border border-outline-variant">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary-text text-title-lg" aria-hidden="true">calendar_today</span>
+                <h3 class="font-headline text-headline-md italic uppercase text-on-surface" data-design-text-token="headline-md">Jogos semanais</h3>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Todo sábado das 08h às 11h com 3 horas seguidas de quadra e times equilibrados.
+              </p>
+            </article>
+
+            <!-- Mensalistas -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface-container border border-outline-variant">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary-text text-title-lg" aria-hidden="true">groups</span>
+                <h3 class="font-headline text-headline-md italic uppercase text-on-surface" data-design-text-token="headline-md">Mensalistas</h3>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Plano mensal com vaga garantida na lista, confirmação rápida e prioridade nos campeonatos.
+              </p>
+            </article>
+
+            <!-- Ranking -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface-container border border-outline-variant">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary-text text-title-lg" aria-hidden="true">leaderboard</span>
+                <h3 class="font-headline text-headline-md italic uppercase text-on-surface" data-design-text-token="headline-md">Ranking</h3>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Estatísticas atualizadas de presença, gols, assistências e pontuação da temporada.
+              </p>
+            </article>
+
+            <!-- Eventos -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface-container border border-outline-variant">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary-text text-title-lg" aria-hidden="true">celebration</span>
+                <h3 class="font-headline text-headline-md italic uppercase text-on-surface" data-design-text-token="headline-md">Eventos</h3>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Torneios especiais, resenhas pós-jogo e ativações com parceiros oficiais como a Pizzaria Ungida.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. RANKING COM NOMES FICTÍCIOS -->
+      <section id="ranking" class="py-section-sm md:py-section-lg bg-surface-container-low border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-display text-display-lg-mobile md:text-display-lg italic uppercase text-on-surface">
+                Ranking da temporada
+              </h2>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Classificação ilustrativa com nomes fictícios dos atletas do Uord Fut.
+              </p>
+            </div>
+            <span class="font-mono text-mono-sm text-primary-text uppercase" data-design-text-token="mono-sm">
+              Atualizado após cada sábado
+            </span>
+          </div>
+
+          <!-- COMPONENT: table-standard -->
+          <div class="w-full overflow-x-auto rounded-md border border-outline-variant bg-surface-container">
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container-high border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-gutter-md text-on-surface-variant uppercase">
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Pos</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-gutter-md text-on-surface-variant uppercase">
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Jogador</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-gutter-md text-right text-on-surface-variant uppercase">
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Jogos</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-gutter-md text-right text-on-surface-variant uppercase">
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Gols</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-gutter-md text-right text-on-surface-variant uppercase">
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Assist.</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-gutter-md text-right text-on-surface-variant uppercase">
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Pontos</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant">
+                  <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                    <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-accent tabular-nums">
+                      <span class="inline-flex items-center gap-gutter-xs" data-design-text-token="mono-md">
+                        <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">crown</span>
+                        01
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface">
+                      <span data-design-text-token="title-md">Lucas Ferreira</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">
+                      <span data-design-text-token="mono-md">12</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">
+                      <span data-design-text-token="mono-md">18</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">
+                      <span data-design-text-token="mono-md">09</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-primary-text tabular-nums">
+                      <span data-design-text-token="mono-md">45</span>
+                    </td>
+                  </tr>
+
+                  <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                    <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-accent tabular-nums">
+                      <span data-design-text-token="mono-md">02</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface">
+                      <span data-design-text-token="title-md">Matheus Costa</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">
+                      <span data-design-text-token="mono-md">11</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">
+                      <span data-design-text-token="mono-md">15</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">
+                      <span data-design-text-token="mono-md">11</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-primary-text tabular-nums">
+                      <span data-design-text-token="mono-md">41</span>
+                    </td>
+                  </tr>
+
+                  <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                    <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-accent tabular-nums">
+                      <span data-design-text-token="mono-md">03</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface">
+                      <span data-design-text-token="title-md">Gabriel Oliveira</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">
+                      <span data-design-text-token="mono-md">12</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">
+                      <span data-design-text-token="mono-md">12</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">
+                      <span data-design-text-token="mono-md">14</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-primary-text tabular-nums">
+                      <span data-design-text-token="mono-md">38</span>
+                    </td>
+                  </tr>
+
+                  <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                    <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface-variant tabular-nums">
+                      <span data-design-text-token="mono-md">04</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface">
+                      <span data-design-text-token="title-md">Rafael Souza</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">
+                      <span data-design-text-token="mono-md">10</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">
+                      <span data-design-text-token="mono-md">11</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">
+                      <span data-design-text-token="mono-md">08</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-primary-text tabular-nums">
+                      <span data-design-text-token="mono-md">34</span>
+                    </td>
+                  </tr>
+
+                  <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                    <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface-variant tabular-nums">
+                      <span data-design-text-token="mono-md">05</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface">
+                      <span data-design-text-token="title-md">Thiago Santos</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">
+                      <span data-design-text-token="mono-md">10</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">
+                      <span data-design-text-token="mono-md">09</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-on-surface-variant tabular-nums">
+                      <span data-design-text-token="mono-md">07</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right font-mono text-mono-md text-primary-text tabular-nums">
+                      <span data-design-text-token="mono-md">29</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. DESTAQUES DA STORE EM GRADE DE PRODUTOS -->
+      <section id="uord-store" class="py-section-sm md:py-section-lg bg-surface border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-primary-text" data-design-text-token="label-sm">Uord Store • Loja Oficial</span>
+              <h2 class="font-display text-display-lg-mobile md:text-display-lg italic uppercase text-on-surface">
+                Destaques da Store
+              </h2>
+            </div>
+            <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface-container border border-outline-variant">
+              <span class="material-symbols-outlined text-primary-text text-title-md" aria-hidden="true">qr_code_2</span>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Pagamento rápido via Pix ou cartão</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <!-- Produto 1: Camisa Preta -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between rounded-md bg-surface-container border border-outline-variant overflow-hidden hover:border-primary transition-colors duration-state-change ease-state-change">
+              <div class="aspect-square w-full bg-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCUE11xFZNn4Zdghe0fxQCKpcUTCNGjcQH-9j2TH0oekjeDqNhKAwkOtqS0TO0Q_fd1jIWDgLBK__7ArzR7eTPNnoaaqG-NNpX2LnIKgUt9GJVJF-KLRXWHt08ANwdqhhrSecg7nLX0HNRpRkQ_3BVI8n11FsCyf1OpzvogoRJwpsWULT-UfdkcYu4W_fvxDt0Q0ZjcNF3PBNJ7UeZoeoKogxYjvT7EBB5_4D7cHwBbuCUHBBgdHYtIg_w" alt="Camisa Oficial Uord Fut edição preta" class="w-full h-full object-cover object-center">
+              </div>
+              <div class="flex flex-col gap-gutter-sm p-gutter-lg flex-1">
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Camisa Oficial Preta</h3>
+                  <p class="font-mono text-mono-md text-primary-text tabular-nums" data-design-text-token="mono-md">R$ 00,00</p>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Uniforme oficial Uord Fut com tecido leve e gola polo esportiva.
+                </p>
+              </div>
+              <footer class="px-gutter-lg pb-gutter-lg">
+                <button type="button" data-add-cart="Camisa Oficial Preta" class="add-to-cart-btn w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-primary text-on-primary font-label text-label-lg uppercase tracking-wide hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
+                  <span data-design-text-token="label-lg">Adicionar</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Produto 2: Camisa Branca/Dourada -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between rounded-md bg-surface-container border border-outline-variant overflow-hidden hover:border-primary transition-colors duration-state-change ease-state-change">
+              <div class="aspect-square w-full bg-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA6w8wpqysxraErFAE8dsevyVvEYnx8Q-aiKvg8DLCe5q0gjJ7H4FU1E3R_8U1alPEY5xJP39x8xBNMFKx2jvXENEp3mpRB3kP39gDAo8QS3bQ9rVSJd_CqP9-8uYnxpYh3rj6Qg6hBjHrVLOuKw0hBZ9dnscjYE8K91pk0kgJHUXsjjPGpQiEznkZHKRDGyuMsf6hW34CNCv9oeFHsSVxyuAtGkWYtW9M7b_kOClIno7FgYql2ryaICLs" alt="Camisa Oficial Uord Fut edição branca e dourada" class="w-full h-full object-cover object-center">
+              </div>
+              <div class="flex flex-col gap-gutter-sm p-gutter-lg flex-1">
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Camisa Oficial Branca</h3>
+                  <p class="font-mono text-mono-md text-primary-text tabular-nums" data-design-text-token="mono-md">R$ 00,00</p>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Edição visitante branca e dourada com estampa exclusiva da temporada.
+                </p>
+              </div>
+              <footer class="px-gutter-lg pb-gutter-lg">
+                <button type="button" data-add-cart="Camisa Oficial Branca" class="add-to-cart-btn w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-primary text-on-primary font-label text-label-lg uppercase tracking-wide hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
+                  <span data-design-text-token="label-lg">Adicionar</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Produto 3: Meião Profissional -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between rounded-md bg-surface-container border border-outline-variant overflow-hidden hover:border-primary transition-colors duration-state-change ease-state-change">
+              <div class="aspect-square w-full bg-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBrqS4tgy1-bNJfJmd7otXRMsnNBH3A4ixpKXxROj6boInvvvAyc7xp1IPmxGbhdOW5C-3QiJXOdfkmf1uioeR4sjqXvoBuNxVomAmnoTCsm_HmNca9IEJ4DwYd2CHuhnDbdEFa7xsAbscqs0A5obRsv70z9YXM47BtbNwEWbjNu3UqRcM0TLuQ5Q_x34pVts91acoyLFoTOM-sKVW2OheDuQFw_rUnvC1hQET8x5Cl77R8yQx5Ef8yHg" alt="Meião Futebol Profissional Uord Store" class="w-full h-full object-cover object-top">
+              </div>
+              <div class="flex flex-col gap-gutter-sm p-gutter-lg flex-1">
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Meião Futebol Profissional</h3>
+                  <p class="font-mono text-mono-md text-primary-text tabular-nums" data-design-text-token="mono-md">R$ 00,00</p>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Compressão na medida e ajuste firme acima do joelho (Tam. 38 ao 45).
+                </p>
+              </div>
+              <footer class="px-gutter-lg pb-gutter-lg">
+                <button type="button" data-add-cart="Meião Futebol Profissional" class="add-to-cart-btn w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-primary text-on-primary font-label text-label-lg uppercase tracking-wide hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
+                  <span data-design-text-token="label-lg">Adicionar</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Produto 4: Relógio Digital LED -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between rounded-md bg-surface-container border border-outline-variant overflow-hidden hover:border-primary transition-colors duration-state-change ease-state-change">
+              <div class="aspect-square w-full bg-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAkXio0J5Y8SV49R4vz6d1GNakD4CMCcc_Ik4QvCegNBLx9Xfzp3xfo8sK3_D0KLJhJULVdINvs5ih975LxgqYOh4BKER7Gm6hmHt0C1NQGbQQoIWNMgXpX7wLOaRoVh4UNK2lTTsH_tGOooLk3tMOzDM_NXYAZ8OGapNFsm87S_eHIVZ826jyY3udv-r_6sZt0xlS2TiiqPCGLE7phvfnup015qZptYdnf0ifa5bmc4VKCDULS3PibEA" alt="Relógio Digital LED Uord Store" class="w-full h-full object-cover object-center">
+              </div>
+              <div class="flex flex-col gap-gutter-sm p-gutter-lg flex-1">
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Relógio Digital LED</h3>
+                  <p class="font-mono text-mono-md text-primary-text tabular-nums" data-design-text-token="mono-md">R$ 00,00</p>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Tela touch, resistente à água e pulseira ajustável de 12 cm a 20 cm.
+                </p>
+              </div>
+              <footer class="px-gutter-lg pb-gutter-lg">
+                <button type="button" data-add-cart="Relógio Digital LED" class="add-to-cart-btn w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-primary text-on-primary font-label text-label-lg uppercase tracking-wide hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
+                  <span data-design-text-token="label-lg">Adicionar</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+
+          <p id="cart-toast" class="font-body text-body-md text-primary-text" aria-live="polite" hidden></p>
+        </div>
+      </section>
+
+      <!-- 8. GALERIA DA GALERA -->
+      <section class="py-section-sm md:py-section-lg bg-surface-container-low border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg italic uppercase text-on-surface">
+              Galeria da galera
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant max-w-prose">
+              Lances de quadra, comemorações e a resenha que faz o Uord Fut acontecer todo fim de semana.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <figure class="rounded-md overflow-hidden border border-outline-variant bg-surface-container aspect-[4/3]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBK8CZ7MTjZXzH9gt4z8OBhHgNlkatTRmFYqghk_fS576BPAtdGtHVwKCZrP4xWcbUtMlaDK37bV28QkVINayVzCgAsf30H7GGL70355xdlWoaOMxcI9TrJa5CW3Y5o6udl3ppjXTY0GKWzzHCcyiHmvEo_lyeAZ-jdgv7tLGVpj-SyTkKqldqfYMSNgl7AEDO_lw6t_w8d_QyeayZGOcNDdZPbTi9Ufhv8Y7GioHPOHcky8WW83TL_-CI" alt="Jogadores do Uord Fut em lance de jogo na quadra" class="w-full h-full object-cover hover:scale-105 transition-transform duration-surface-enter">
+            </figure>
+
+            <figure class="rounded-md overflow-hidden border border-outline-variant bg-surface-container aspect-[4/3]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAU6eLoKRmV_3BGOTOQ4fATLpzQtn7iaEG837n11FLKBCMjMfiSqVw2MQphYz3slepoGf2TYH8Jj1HQhhHzaiMGXUuoUFOATMVzWxJdG3hkqROYkkwjT6zr0JB8DFsgZMd8eDTRuhpybux4WoAT-oM0qiCvErdatWy0bhPy473Pz87BprhOZh2iXP_np0JszRPM6y_t5Z97bHkLDPW7d_Jc5C9NL43hZL0yC0KZPUrcGHxisoU4rCBEUsNji7kYOFJV-dtX" alt="Galera reunida comemorando após a partida de sábado" class="w-full h-full object-cover hover:scale-105 transition-transform duration-surface-enter">
+            </figure>
+
+            <figure class="rounded-md overflow-hidden border border-outline-variant bg-surface-container aspect-[4/3]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrADxZXyC3ojd4-7SpwO1WzCdgylwfKXlzt6ohVBckvdO77yAQqSJOfp7AutFJvrgJTTvQYAh3Bc2I9I5ZYoe_Lkm_RADQLBcCPqZn19_5lRM8pnKqIdAr1F55MzlhlWHXeVyrgf1olkFLQOD-BBa66KSUef4eC5HkFFQnxNrK_Jr_mrhj2WEsNA3BWiyIaBECgjdStEP_DNodapauviYR5u7nzo23bDn-IqtGLuQKv2aW94BKrAbohR4B3FBn6s6Ekt" alt="Bola na rede em noite de quadra iluminada" class="w-full h-full object-cover hover:scale-105 transition-transform duration-surface-enter">
+            </figure>
+
+            <figure class="rounded-md overflow-hidden border border-outline-variant bg-surface-container aspect-[4/3]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDS6wld9uTpJMhjYjcEkfZ7ypuRZoAm3w2ADtvmZUglyKUmgVStAOFlMiZyN636YfSRUP0VKaAvKVULjtwslMhKevyXUNwQi7LPqFvpMWYu50DrMGx_dt1zC6Rs3nkcAHiEA4L9dqRLSJ-1MwhUbrjb5mpsHSAYfkynfmdPaZxsuojdS--6nw9A4RcjemP9Up_ewgJt6xnKMFQT0FwSNBGAyqk-2DbqyW6EL7Vo_xFniLWtzcr6zIAee6U" alt="Parceria oficial Pizzaria Ungida com o mascote Uord Fut" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-surface-enter">
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. "OBRIGADO A TODOS!" E RODAPÉ COM REDES SOCIAIS -->
+      <section class="py-section-sm md:py-section-lg bg-surface-dim relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-gutter-lg md:px-gutter-xl text-center flex flex-col items-center gap-gutter-lg">
+          <div class="inline-flex items-center gap-gutter-sm">
+            <svg class="w-9 h-9 text-accent shrink-0" viewBox="0 0 36 28" fill="none" aria-hidden="true">
+              <path d="M3 23L5.5 7.5L13 14.5L18 4L23 14.5L30.5 7.5L33 23H3Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" fill="currentColor" fill-opacity="0.25"></path>
+            </svg>
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg italic uppercase text-on-surface">
+              Obrigado a <span class="text-primary">todos!</span>
+            </h2>
+          </div>
+
+          <svg class="w-56 h-3 text-primary" viewBox="0 0 220 12" fill="none" aria-hidden="true">
+            <path d="M4 8C65 2 155 2 216 7" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path>
+          </svg>
+
+          <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+            A todos que fazem e fizeram parte dessa comunidade que vem conquistando a galera. Vocês são parte dessa conquista!
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="bg-surface-dim border-t border-outline-variant py-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl flex flex-col md:flex-row items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <svg class="w-6 h-6 text-accent" viewBox="0 0 36 28" fill="none" aria-hidden="true">
+            <path d="M3 23L5.5 7.5L13 14.5L18 4L23 14.5L30.5 7.5L33 23H3Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"></path>
+          </svg>
+          <span class="font-headline text-headline-md italic uppercase text-on-surface">UORD</span>
+          <span class="font-body text-body-md text-on-surface-variant">• Esporte, Comunidade e Performance</span>
+        </div>
+
+        <nav aria-label="Redes sociais do Uord" class="flex flex-wrap items-center justify-center gap-gutter-md">
+          <a href="#instagram" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container text-on-surface hover:border-primary hover:text-primary-text font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
+            <span data-design-text-token="label-sm">Instagram @uord_fut</span>
+          </a>
+          <a href="#tiktok" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container text-on-surface hover:border-primary hover:text-primary-text font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">music_note</span>
+            <span data-design-text-token="label-sm">TikTok @uord_fut</span>
+          </a>
+          <a href="#youtube" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container text-on-surface hover:border-primary hover:text-primary-text font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_circle</span>
+            <span data-design-text-token="label-sm">YouTube Uord Fut</span>
+          </a>
+          <a href="#whatsapp" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container text-on-surface hover:border-primary hover:text-primary-text font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">forum</span>
+            <span data-design-text-token="label-sm">WhatsApp Comunidade</span>
+          </a>
+        </nav>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // Menu mobile recolhido
+      var menuBtn = document.getElementById('btn-menu-mobile');
+      var mobileNav = document.getElementById('mobile-nav');
+      if (menuBtn && mobileNav) {
+        menuBtn.addEventListener('click', function () {
+          var isHidden = mobileNav.hasAttribute('hidden');
+          if (isHidden) {
+            mobileNav.removeAttribute('hidden');
+            menuBtn.setAttribute('aria-expanded', 'true');
+            menuBtn.setAttribute('aria-label', 'Fechar menu');
+          } else {
+            mobileNav.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            menuBtn.setAttribute('aria-label', 'Abrir menu');
+          }
+        });
+      }
+
+      // Confirmar presença no próximo jogo
+      var btnPresenca = document.getElementById('btn-confirmar-presenca');
+      var presencaFeedback = document.getElementById('presenca-feedback');
+      var confirmado = false;
+      if (btnPresenca && presencaFeedback) {
+        btnPresenca.addEventListener('click', function () {
+          confirmado = !confirmado;
+          var label = btnPresenca.querySelector('[data-design-text-token="label-lg"]');
+          if (confirmado) {
+            if (label) label.textContent = 'Presença confirmada';
+            presencaFeedback.textContent = 'Vaga garantida para sábado, 08h às 11h na Quadra Uord Fut.';
+            presencaFeedback.classList.remove('text-on-surface-variant');
+            presencaFeedback.classList.add('text-primary-text');
+          } else {
+            if (label) label.textContent = 'Confirmar presença';
+            presencaFeedback.textContent = 'Para mensalistas e visitantes convidados.';
+            presencaFeedback.classList.remove('text-primary-text');
+            presencaFeedback.classList.add('text-on-surface-variant');
+          }
+        });
+      }
+
+      // Carrinho da Store
+      var count = 0;
+      var cartBadge = document.getElementById('cart-count');
+      var btnCarrinho = document.getElementById('btn-carrinho');
+      var cartToast = document.getElementById('cart-toast');
+      var addButtons = document.querySelectorAll('.add-to-cart-btn');
+      addButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          count += 1;
+          if (cartBadge) {
+            var span = cartBadge.querySelector('span');
+            if (span) span.textContent = String(count);
+          }
+          if (btnCarrinho) {
+            btnCarrinho.setAttribute('aria-label', 'Abrir carrinho com ' + count + ' itens');
+          }
+          if (cartToast) {
+            var nome = btn.getAttribute('data-add-cart') || 'Produto';
+            cartToast.textContent = nome + ' adicionado ao carrinho (' + count + ' no total).';
+            cartToast.removeAttribute('hidden');
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

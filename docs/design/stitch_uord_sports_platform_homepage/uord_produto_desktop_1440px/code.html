@@ -1,0 +1,413 @@
+<!DOCTYPE html><html lang="pt-BR" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Camisa Oficial Preta — Uord Store</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF6B00',
+        'on-primary': '#0A0A0D',
+        'primary-hover': '#FF8524',
+        'primary-text': '#FF8C52',
+        'primary-container': '#351000',
+        'on-primary-container': '#FFDBCC',
+        'accent': '#FFB800',
+        'on-accent': '#0A0A0D',
+        'secondary': '#E4E1E7',
+        'on-secondary': '#141419',
+        'surface': '#0D0D11',
+        'surface-dim': '#08080B',
+        'surface-container-low': '#141419',
+        'surface-container': '#1B1B22',
+        'surface-container-high': '#24242D',
+        'surface-container-highest': '#30303B',
+        'on-surface': '#F5F4F8',
+        'on-surface-variant': '#B8B5C0',
+        'outline': '#787680',
+        'outline-variant': '#30303B',
+        'outline-accent': '#FF6B00',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'error': '#FF5449',
+        'on-error': '#2A2A2A',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '74px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg': ['52px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&amp;family=Commissioner:wght@400;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- MENU DE NAVEGAÇÃO (Shell idêntico à Home e Store) -->
+    <header class="sticky top-0 z-50 bg-surface-dim/95 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+        <!-- Logo Uord com Coroa -->
+        <a href="../uord-home/HomeUord.html" class="inline-flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded">
+          <svg class="w-8 h-8 text-accent shrink-0" viewBox="0 0 36 28" fill="none" aria-hidden="true">
+            <path d="M3 23L5.5 7.5L13 14.5L18 4L23 14.5L30.5 7.5L33 23H3Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" fill="currentColor" fill-opacity="0.18"></path>
+            <path d="M5 26H31" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+          </svg>
+          <span class="font-headline text-headline-md italic uppercase tracking-tight text-on-surface group-hover:text-primary-text transition-colors duration-state-change">
+            UORD
+          </span>
+        </a>
+
+        <!-- Links Desktop -->
+        <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../uord-home/HomeUord.html#uord-fut" class="font-label text-label-lg uppercase text-on-surface-variant hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded transition-colors duration-state-change">Fut</a>
+          <a href="../uord-store/StoreUord.html" aria-current="page" class="font-label text-label-lg uppercase text-primary-text border-b-2 border-primary pb-gutter-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded transition-colors duration-state-change">Store</a>
+          <a href="../uord-home/HomeUord.html#ranking" class="font-label text-label-lg uppercase text-on-surface-variant hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded transition-colors duration-state-change">Ranking</a>
+        </nav>
+
+        <!-- Ações Desktop & Mobile -->
+        <div class="flex items-center gap-gutter-sm md:gap-gutter-md">
+          <!-- COMPONENT: button-secondary -->
+          <button id="btn-entrar-desktop" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="hidden md:inline-flex items-center justify-center h-11 gap-gutter-sm px-gutter-lg rounded border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-lg uppercase tracking-wide hover:border-primary hover:text-primary-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Entrar</span>
+          </button>
+
+          <!-- Carrinho -->
+          <button id="btn-carrinho" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Abrir carrinho com 0 itens" class="relative inline-flex items-center justify-center w-11 h-11 rounded border border-outline-variant bg-surface-container text-on-surface hover:border-primary hover:text-primary-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+            <!-- COMPONENT: badge-numeric -->
+            <span id="cart-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-2 -right-2 inline-flex items-center justify-center min-w-5 h-5 px-gutter-xs rounded-full bg-primary text-on-primary font-mono text-mono-sm tabular-nums">
+              <span data-design-text-token="mono-sm">0</span>
+            </span>
+          </button>
+
+          <!-- Botão Menu Mobile -->
+          <button id="btn-menu-mobile" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-nav" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded border border-outline-variant bg-surface-container text-on-surface hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Mobile Recolhido -->
+      <div id="mobile-nav" hidden class="md:hidden border-t border-outline-variant bg-surface-container-low px-gutter-lg py-gutter-lg">
+        <nav aria-label="Navegação mobile" class="flex flex-col gap-gutter-md">
+          <a href="../uord-home/HomeUord.html#uord-fut" class="font-label text-label-lg uppercase text-on-surface py-gutter-xs hover:text-primary-text">Fut</a>
+          <a href="../uord-store/StoreUord.html" aria-current="page" class="font-label text-label-lg uppercase text-primary-text py-gutter-xs">Store</a>
+          <a href="../uord-home/HomeUord.html#ranking" class="font-label text-label-lg uppercase text-on-surface py-gutter-xs hover:text-primary-text">Ranking</a>
+          <button type="button" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded border border-outline-variant bg-surface-container text-on-surface font-label text-label-lg uppercase tracking-wide hover:border-primary">
+            <span data-design-text-token="label-lg">Entrar</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 py-section-sm md:py-section-lg bg-surface">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl flex flex-col gap-gutter-xl">
+
+        <!-- Voltar / Breadcrumb -->
+        <nav aria-label="Caminho do produto" class="flex items-center gap-gutter-sm">
+          <a href="../uord-store/StoreUord.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg uppercase text-on-surface-variant hover:text-primary-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span>Voltar para a Store</span>
+          </a>
+        </nav>
+
+        <!-- DETALHE DO PRODUTO -->
+        <section aria-label="Detalhes do produto" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Foto Grande -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <div class="rounded-lg overflow-hidden border border-outline-variant bg-surface-container-low aspect-[4/3]">
+              <img id="main-product-image" src="https://lh3.googleusercontent.com/aida/ALJJyrCUE11xFZNn4Zdghe0fxQCKpcUTCNGjcQH-9j2TH0oekjeDqNhKAwkOtqS0TO0Q_fd1jIWDgLBK__7ArzR7eTPNnoaaqG-NNpX2LnIKgUt9GJVJF-KLRXWHt08ANwdqhhrSecg7nLX0HNRpRkQ_3BVI8n11FsCyf1OpzvogoRJwpsWULT-UfdkcYu4W_fvxDt0Q0ZjcNF3PBNJ7UeZoeoKogxYjvT7EBB5_4D7cHwBbuCUHBBgdHYtIg_w" alt="Camisa Oficial Preta Uord Fut — frente e costas" class="w-full h-full object-cover object-center">
+            </div>
+
+            <!-- Miniaturas para alternar entre Preta e Branca -->
+            <div class="grid grid-cols-2 gap-gutter-md max-w-sm">
+              <button type="button" data-variant-img="../../uploads/produto-camisa1-5c3c9d.jpg" data-variant-name="Camisa Oficial Preta" data-variant-alt="Camisa Oficial Preta Uord Fut — frente e costas" class="variant-thumb rounded-md overflow-hidden border-2 border-primary bg-surface-container aspect-[4/3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCUE11xFZNn4Zdghe0fxQCKpcUTCNGjcQH-9j2TH0oekjeDqNhKAwkOtqS0TO0Q_fd1jIWDgLBK__7ArzR7eTPNnoaaqG-NNpX2LnIKgUt9GJVJF-KLRXWHt08ANwdqhhrSecg7nLX0HNRpRkQ_3BVI8n11FsCyf1OpzvogoRJwpsWULT-UfdkcYu4W_fvxDt0Q0ZjcNF3PBNJ7UeZoeoKogxYjvT7EBB5_4D7cHwBbuCUHBBgdHYtIg_w" alt="Edição Preta" class="w-full h-full object-cover">
+              </button>
+              <button type="button" data-variant-img="../../uploads/produto-camisa2-5b2f7b.jpg" data-variant-name="Camisa Oficial Branca" data-variant-alt="Camisa Oficial Branca Uord Fut — frente e costas" class="variant-thumb rounded-md overflow-hidden border border-outline-variant bg-surface-container aspect-[4/3] hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA6w8wpqysxraErFAE8dsevyVvEYnx8Q-aiKvg8DLCe5q0gjJ7H4FU1E3R_8U1alPEY5xJP39x8xBNMFKx2jvXENEp3mpRB3kP39gDAo8QS3bQ9rVSJd_CqP9-8uYnxpYh3rj6Qg6hBjHrVLOuKw0hBZ9dnscjYE8K91pk0kgJHUXsjjPGpQiEznkZHKRDGyuMsf6hW34CNCv9oeFHsSVxyuAtGkWYtW9M7b_kOClIno7FgYql2ryaICLs" alt="Edição Branca" class="w-full h-full object-cover">
+              </button>
+            </div>
+          </div>
+
+          <!-- Informações, Tamanho e Compra -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg p-gutter-lg md:p-gutter-xl rounded-lg bg-surface-container border border-outline-variant">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <!-- COMPONENT: badge-status -->
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container border border-primary font-label text-label-sm uppercase">
+                  <span data-design-text-token="label-sm">Vestuário Oficial</span>
+                </span>
+              </div>
+
+              <h1 id="product-title" class="font-display text-display-lg-mobile md:text-display-lg italic uppercase text-on-surface">
+                Camisa Oficial Preta
+              </h1>
+
+              <svg class="w-36 h-2.5 text-primary" viewBox="0 0 150 10" fill="none" aria-hidden="true">
+                <path d="M2 7C42 2 105 2 148 6" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path>
+              </svg>
+
+              <p class="font-mono text-headline-lg text-primary-text tabular-nums pt-gutter-xs" data-design-text-token="headline-lg">
+                R$ 00,00
+              </p>
+            </div>
+
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+              Uniforme oficial do Uord Fut com gola polo esportiva, modelagem confortável para os jogos de sábado e estampa exclusiva da temporada na frente e nas costas.
+            </p>
+
+            <!-- Escolha de Tamanho -->
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg uppercase text-on-surface" data-design-text-token="label-lg">Escolha o tamanho</span>
+                <span id="selected-size-label" class="font-mono text-mono-sm text-primary-text" data-design-text-token="mono-sm">Selecionado: M</span>
+              </div>
+
+              <div class="grid grid-cols-4 gap-gutter-sm" role="group" aria-label="Tamanhos disponíveis">
+                <button type="button" data-size="P" aria-pressed="false" class="size-btn h-12 rounded border border-outline-variant bg-surface-container-low text-on-surface font-mono text-mono-md hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+                  P
+                </button>
+                <button type="button" data-size="M" aria-pressed="true" class="size-btn h-12 rounded border-2 border-primary bg-primary-container text-on-primary-container font-mono text-mono-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+                  M
+                </button>
+                <button type="button" data-size="G" aria-pressed="false" class="size-btn h-12 rounded border border-outline-variant bg-surface-container-low text-on-surface font-mono text-mono-md hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+                  G
+                </button>
+                <button type="button" data-size="GG" aria-pressed="false" class="size-btn h-12 rounded border border-outline-variant bg-surface-container-low text-on-surface font-mono text-mono-md hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+                  GG
+                </button>
+              </div>
+            </div>
+
+            <!-- Botão Adicionar ao Carrinho -->
+            <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+              <!-- COMPONENT: button-with-icon -->
+              <button id="btn-add-to-cart" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-primary text-on-primary font-label text-label-lg uppercase tracking-wide hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
+                <span data-design-text-token="label-lg">Adicionar ao carrinho</span>
+              </button>
+
+              <p id="cart-feedback" class="font-body text-body-md text-primary-text" aria-live="polite" hidden></p>
+            </div>
+
+            <!-- Pagamento fácil -->
+            <div class="flex items-center gap-gutter-sm p-gutter-md rounded bg-surface-container-low border border-outline-variant">
+              <span class="material-symbols-outlined text-primary-text text-title-lg" aria-hidden="true">qr_code_2</span>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Pague com Pix ou cartão diretamente no checkout da Uord Store.
+              </p>
+            </div>
+          </div>
+
+        </section>
+
+      </div>
+    </main>
+
+    <!-- RODAPÉ (Shell idêntico à Home e Store) -->
+    <footer class="bg-surface-dim border-t border-outline-variant py-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl flex flex-col md:flex-row items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <svg class="w-6 h-6 text-accent" viewBox="0 0 36 28" fill="none" aria-hidden="true">
+            <path d="M3 23L5.5 7.5L13 14.5L18 4L23 14.5L30.5 7.5L33 23H3Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"></path>
+          </svg>
+          <span class="font-headline text-headline-md italic uppercase text-on-surface">UORD</span>
+          <span class="font-body text-body-md text-on-surface-variant">• Esporte, Comunidade e Performance</span>
+        </div>
+
+        <nav aria-label="Redes sociais do Uord" class="flex flex-wrap items-center justify-center gap-gutter-md">
+          <a href="#instagram" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container text-on-surface hover:border-primary hover:text-primary-text font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
+            <span data-design-text-token="label-sm">Instagram @uord_fut</span>
+          </a>
+          <a href="#tiktok" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container text-on-surface hover:border-primary hover:text-primary-text font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">music_note</span>
+            <span data-design-text-token="label-sm">TikTok @uord_fut</span>
+          </a>
+          <a href="#youtube" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container text-on-surface hover:border-primary hover:text-primary-text font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_circle</span>
+            <span data-design-text-token="label-sm">YouTube Uord Fut</span>
+          </a>
+          <a href="#whatsapp" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container text-on-surface hover:border-primary hover:text-primary-text font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">forum</span>
+            <span data-design-text-token="label-sm">WhatsApp Comunidade</span>
+          </a>
+        </nav>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // Menu mobile recolhido
+      var menuBtn = document.getElementById('btn-menu-mobile');
+      var mobileNav = document.getElementById('mobile-nav');
+      if (menuBtn && mobileNav) {
+        menuBtn.addEventListener('click', function () {
+          var isHidden = mobileNav.hasAttribute('hidden');
+          if (isHidden) {
+            mobileNav.removeAttribute('hidden');
+            menuBtn.setAttribute('aria-expanded', 'true');
+            menuBtn.setAttribute('aria-label', 'Fechar menu');
+          } else {
+            mobileNav.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            menuBtn.setAttribute('aria-label', 'Abrir menu');
+          }
+        });
+      }
+
+      // Troca de versão (Preta / Branca)
+      var mainImg = document.getElementById('main-product-image');
+      var productTitle = document.getElementById('product-title');
+      var thumbs = document.querySelectorAll('.variant-thumb');
+      var currentName = 'Camisa Oficial Preta';
+
+      thumbs.forEach(function (thumb) {
+        thumb.addEventListener('click', function () {
+          var imgSrc = thumb.getAttribute('data-variant-img');
+          var name = thumb.getAttribute('data-variant-name');
+          var alt = thumb.getAttribute('data-variant-alt');
+          if (mainImg && imgSrc) {
+            mainImg.src = imgSrc;
+            if (alt) mainImg.alt = alt;
+          }
+          if (productTitle && name) {
+            productTitle.textContent = name;
+            currentName = name;
+          }
+          thumbs.forEach(function (t) {
+            t.classList.remove('border-2', 'border-primary');
+            t.classList.add('border', 'border-outline-variant');
+          });
+          thumb.classList.remove('border', 'border-outline-variant');
+          thumb.classList.add('border-2', 'border-primary');
+        });
+      });
+
+      // Escolha de tamanho
+      var selectedSize = 'M';
+      var sizeLabel = document.getElementById('selected-size-label');
+      var sizeButtons = document.querySelectorAll('.size-btn');
+      sizeButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedSize = btn.getAttribute('data-size') || 'M';
+          if (sizeLabel) sizeLabel.textContent = 'Selecionado: ' + selectedSize;
+          sizeButtons.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            if (active) {
+              b.classList.remove('border', 'border-outline-variant', 'bg-surface-container-low', 'text-on-surface');
+              b.classList.add('border-2', 'border-primary', 'bg-primary-container', 'text-on-primary-container');
+            } else {
+              b.classList.remove('border-2', 'border-primary', 'bg-primary-container', 'text-on-primary-container');
+              b.classList.add('border', 'border-outline-variant', 'bg-surface-container-low', 'text-on-surface');
+            }
+          });
+        });
+      });
+
+      // Adicionar ao carrinho
+      var count = 0;
+      var cartBadge = document.getElementById('cart-count');
+      var btnCarrinho = document.getElementById('btn-carrinho');
+      var btnAdd = document.getElementById('btn-add-to-cart');
+      var feedback = document.getElementById('cart-feedback');
+
+      if (btnAdd) {
+        btnAdd.addEventListener('click', function () {
+          count += 1;
+          if (cartBadge) {
+            var span = cartBadge.querySelector('span');
+            if (span) span.textContent = String(count);
+          }
+          if (btnCarrinho) {
+            btnCarrinho.setAttribute('aria-label', 'Abrir carrinho com ' + count + ' itens');
+          }
+          if (feedback) {
+            feedback.textContent = currentName + ' (tamanho ' + selectedSize + ') adicionada ao carrinho.';
+            feedback.removeAttribute('hidden');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

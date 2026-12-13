@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "supabase": {
+      "serverUrl": "https://mcp.supabase.com/mcp?project_ref=SEU_PROJECT_REF&read_only=true",
+      "disabled": true
+    }
+  }
+}
