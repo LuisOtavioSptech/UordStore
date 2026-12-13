@@ -21,5 +21,6 @@ Site de um negócio real com duas áreas e um só login:
 - Faça uma funcionalidade por vez, pequena e testável.
 - Não adicione biblioteca nem troque a stack sem perguntar.
 - Leia `docs/produto.md` antes de criar telas ou tabelas.
+- Para telas, siga o `DESIGN.md` e as referências em `docs/design/`, convertendo para HTML e CSS puro.
 - Se faltar uma regra de negócio, pergunte. Não invente preço, plano ou prazo.
 - Ao terminar, diga como testar.

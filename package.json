@@ -1,0 +1,13 @@
+{
+  "name": "uord-store",
+  "version": "1.0.0",
+  "description": "Uord Fut & Uord Store - Back-end em Node.js com Express",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
